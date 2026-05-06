@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FileText, TrendingUp, Target, RefreshCw, Map, Award, ChevronRight, Zap, CheckCircle2 } from 'lucide-react';
+import logoUrl from '../assets/logo_playtree.png';
 
 const features = [
   {
@@ -54,15 +55,12 @@ function Landing() {
       {/* Navbar */}
       <nav style={{ padding: '24px 0', borderBottom: '1px solid rgba(0,0,0,0.04)', background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary))', width: '36px', height: '36px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold' }}>
-              PT
-            </div>
-            <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em' }}>Playtree</span>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(3)', transformOrigin: 'left center' }} />
           </div>
           <div className="responsive-nav-links">
-            <a href="#" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Features</a>
-            <a href="#" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Pricing</a>
+            <a href="#features" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Features</a>
+            <a href="#pricing" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Pricing</a>
             <Link to="/login" className="btn-secondary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Log in</Link>
             <Link to="/signup" className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign up</Link>
           </div>
@@ -158,7 +156,7 @@ function Landing() {
       </section>
 
       {/* Features Section */}
-      <section className="section" style={{ background: 'linear-gradient(to bottom, #ffffff, var(--bg-color))', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
+      <section id="features" className="section" style={{ background: 'linear-gradient(to bottom, #ffffff, var(--bg-color))', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '3rem', marginBottom: '16px' }}>Core <span className="gradient-text">Capabilities</span></h2>
@@ -218,6 +216,53 @@ function Landing() {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section id="pricing" className="section" style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <h2 style={{ fontSize: '3rem', marginBottom: '16px' }}>Simple, <span className="gradient-text">Transparent Pricing</span></h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>Start for free, upgrade when you need more power.</p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', maxWidth: '900px', margin: '0 auto' }}>
+            
+            {/* Free Plan */}
+            <div className="glass-card" style={{ padding: '40px', background: '#fff' }}>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Free</h3>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Perfect for getting a baseline check.</p>
+              <div style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '24px' }}>$0</div>
+              <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Resume Analysis Score</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No Actionable Roadmaps</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No Detailed Gap Reports</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No MCQ Test Series</li>
+              </ul>
+              <Link to="/signup" className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Started Free</Link>
+            </div>
+
+            {/* Pro Plan */}
+            <div className="glass-card" style={{ padding: '40px', background: 'linear-gradient(180deg, #fff, rgba(249,115,22,0.03))', border: '2px solid var(--accent-primary)', position: 'relative' }}>
+              <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: 'var(--accent-primary)', color: 'white', padding: '4px 16px', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 700 }}>Early Adopter</div>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Pro</h3>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Everything you need to get hired faster.</p>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', marginBottom: '24px' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$1.50</div>
+                <div style={{ color: 'var(--text-secondary)', textDecoration: 'line-through', fontSize: '1.25rem', marginBottom: '4px' }}>$3</div>
+                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/mo</div>
+              </div>
+              <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Full Resume Analysis Details</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Detailed Gap Reports</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> AI Learning Roadmaps</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Unlimited MCQ Test Series</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Report Dashboards</li>
+              </ul>
+              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Upgrade to Pro</Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="section" style={{ paddingBottom: '120px' }}>
         <div className="container">
@@ -238,12 +283,16 @@ function Landing() {
       <footer style={{ borderTop: '1px solid var(--card-border)', padding: '40px 0', textAlign: 'center', color: 'var(--text-secondary)' }}>
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ background: 'var(--text-primary)', width: '24px', height: '24px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold', fontSize: '10px' }}>
-                PT
-              </div>
-              <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>Playtree</span>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <img src={logoUrl} alt="Playtree Logo" style={{ height: '50px', width: 'auto', transform: 'scale(2.5)', transformOrigin: 'left center' }} />
             </div>
+            
+            <div style={{ display: 'flex', gap: '20px', fontSize: '0.9rem' }}>
+               <Link to="/terms" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Terms of Service</Link>
+               <Link to="/privacy" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Privacy Policy</Link>
+               <Link to="/refunds" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Refund Policy</Link>
+            </div>
+
             <p style={{ fontSize: '0.9rem' }}>© 2026 Playtree. Built with 🚀 by Shlok Ranjan.</p>
           </div>
         </div>

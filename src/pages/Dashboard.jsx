@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LayoutDashboard, FileText, Map, Award, Settings, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import logoUrl from '../assets/logo_playtree.png';
 
 function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -22,11 +23,8 @@ function Dashboard() {
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-color)' }}>
       {/* Sidebar */}
       <aside style={{ width: '250px', background: '#fff', borderRight: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', padding: '24px 0' }}>
-        <div style={{ padding: '0 24px', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '40px' }}>
-          <div style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary))', width: '32px', height: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold', fontSize: '0.9rem' }}>
-            PT
-          </div>
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em' }}>Playtree</span>
+        <div style={{ padding: '0 24px', display: 'flex', alignItems: 'center', marginBottom: '40px', overflow: 'hidden' }}>
+          <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(3.5)', transformOrigin: 'left center' }} />
         </div>
 
         <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
