@@ -1,19 +1,345 @@
-import React, { useState } from 'react';
-import { LayoutDashboard, FileText, Map, Award, Settings, LogOut } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import logoUrl from '../assets/logo_playtree.png';
+
+const OverviewDashboardView = () => {
+  const [resumes, setResumes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedReport, setSelectedReport] = useState(null);
+
+  useEffect(() => {
+    const fetchResumes = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        const res = await fetch(`${API_URL}/api/resume`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (res.ok) setResumes(data);
+      } catch (err) {
+        console.error("Failed to fetch resumes:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchResumes();
+  }, []);
+
+  if (loading) {
+    return <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>Loading your tracks...</div>;
+  }
+
+  return (
+    <div>
+      <h2 style={{ fontSize: '1.5rem', marginBottom: '24px' }}>Your Career Tracks</h2>
+      
+      {resumes.length === 0 ? (
+        <div className="glass-card" style={{ padding: '40px', background: '#fff', textAlign: 'center', borderRadius: '16px' }}>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontSize: '1.1rem' }}>You haven't created any tracks yet.</p>
+          <p style={{ color: 'var(--text-primary)' }}>Go to <strong>My Resumes</strong> to upload your first resume and start a track!</p>
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+          {resumes.map(resume => (
+            <div key={resume._id} className="glass-card" style={{ padding: '24px', background: '#fff', borderRadius: '16px', display: 'flex', flexDirection: 'column', border: '1px solid var(--card-border)' }}>
+              <div style={{ marginBottom: '16px' }}>
+                <h3 style={{ fontSize: '1.25rem', marginBottom: '4px', color: 'var(--text-primary)' }}>{resume.targetRole} Track</h3>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                  Analyzed on {new Date(resume.createdAt).toLocaleDateString()}
+                </p>
+              </div>
+              
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', background: '#f8fafc', padding: '16px', borderRadius: '12px' }}>
+                <div style={{ fontSize: '2.5rem', fontWeight: 800, color: resume.atsScore >= 75 ? '#10b981' : resume.atsScore >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
+                  {resume.atsScore}
+                </div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>ATS Match<br/>Score</div>
+              </div>
+
+              <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <button 
+                  onClick={() => setSelectedReport(resume)}
+                  style={{ width: '100%', padding: '12px', borderRadius: '8px', background: '#f1f5f9', border: 'none', fontWeight: 600, color: 'var(--text-primary)', cursor: 'pointer', transition: 'background 0.2s' }}
+                >
+                  View Your Report
+                </button>
+                <button className="btn-primary" style={{ width: '100%', padding: '12px', borderRadius: '8px', fontWeight: 600, border: 'none', cursor: 'pointer' }}>
+                  Start Your Journey
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {selectedReport && (
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', backdropFilter: 'blur(5px)' }}>
+          <div className="glass-card" style={{ background: '#fff', width: '100%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto', borderRadius: '24px', padding: '40px', position: 'relative' }}>
+            
+            <button 
+              onClick={() => setSelectedReport(null)} 
+              style={{ position: 'absolute', top: '24px', right: '24px', background: '#f1f5f9', border: 'none', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            >
+              ✕
+            </button>
+            
+            <h3 style={{ fontSize: '1.8rem', marginBottom: '8px' }}>{selectedReport.targetRole} Report</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Analyzed on {new Date(selectedReport.createdAt).toLocaleDateString()}</p>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '40px' }}>
+              <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>ATS Match Score</h4>
+                <div style={{ fontSize: '4rem', fontWeight: 800, color: selectedReport.atsScore >= 75 ? '#10b981' : selectedReport.atsScore >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
+                  {selectedReport.atsScore}<span style={{ fontSize: '2rem', color: 'var(--text-secondary)' }}>/100</span>
+                </div>
+              </div>
+              <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>Summary</h4>
+                <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{selectedReport.analysis?.summary}</p>
+              </div>
+            </div>
+
+            {selectedReport.skillComparison && selectedReport.skillComparison.length > 0 && (
+              <div style={{ marginBottom: '40px' }}>
+                <h4 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '24px' }}>Target Role Skill Match</h4>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
+                  {selectedReport.skillComparison.map((item, idx) => (
+                    <div key={idx} style={{ 
+                      padding: '16px', 
+                      borderRadius: '12px', 
+                      border: `1px solid ${item.present ? '#34d399' : '#f87171'}`,
+                      background: item.present ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      {item.present ? <CheckCircle className="w-5 h-5" style={{ color: '#10b981' }} /> : <AlertTriangle className="w-5 h-5" style={{ color: '#ef4444' }} />}
+                      <span style={{ fontWeight: 600, color: item.present ? '#047857' : '#b91c1c' }}>{item.skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+              <div>
+                <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#10b981', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
+                  <CheckCircle className="w-6 h-6" /> Strong Areas
+                </h4>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {selectedReport.strongAreas?.map((area, i) => (
+                    <li key={i} style={{ padding: '16px', background: 'rgba(16, 185, 129, 0.1)', color: '#047857', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{area}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#ef4444', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
+                  <AlertTriangle className="w-6 h-6" /> Priority Gaps
+                </h4>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {selectedReport.priorityGaps?.map((gap, i) => (
+                    <li key={i} style={{ padding: '16px', background: 'rgba(239, 68, 68, 0.1)', color: '#b91c1c', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{gap}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const ResumeUploadView = () => {
+  const [file, setFile] = useState(null);
+  const [targetRole, setTargetRole] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+    if (!file || !targetRole) {
+      return setError('Please provide both a PDF file and a target role.');
+    }
+    
+    setError('');
+    setLoading(true);
+    setResult(null);
+
+    const formData = new FormData();
+    formData.append('resume', file);
+    formData.append('targetRole', targetRole);
+
+    try {
+      const token = localStorage.getItem('token');
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+      const res = await fetch(`${API_URL}/api/resume/upload`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        },
+        body: formData
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to analyze resume');
+      
+      setResult(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div>
+      <div className="glass-card" style={{ padding: '40px', background: '#fff', borderRadius: '16px', border: '1px solid var(--card-border)' }}>
+        <h2 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Analyze New Resume</h2>
+        <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Upload your PDF resume to get an AI-powered ATS score and gap analysis.</p>
+
+        {error && (
+          <div style={{ padding: '16px', background: '#fee2e2', color: '#b91c1c', borderRadius: '8px', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <AlertTriangle className="w-5 h-5" />
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div>
+            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Target Role</label>
+            <input 
+              type="text" 
+              value={targetRole}
+              onChange={(e) => setTargetRole(e.target.value)}
+              placeholder="e.g. Senior Frontend Developer"
+              style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--card-border)', background: '#f8fafc', fontSize: '1rem', outline: 'none' }}
+              required
+            />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Upload Resume (PDF)</label>
+            <div style={{ position: 'relative', width: '100%', padding: '40px', border: '2px dashed var(--card-border)', borderRadius: '12px', background: '#f8fafc', textAlign: 'center', cursor: 'pointer', transition: 'border 0.2s ease' }}
+                 onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
+                 onDragLeave={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; }}
+                 onDrop={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }}>
+              
+              <input 
+                type="file" 
+                accept="application/pdf" 
+                onChange={(e) => setFile(e.target.files[0])}
+                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
+                required
+              />
+              <UploadCloud className="w-10 h-10 mx-auto" style={{ color: 'var(--text-secondary)', marginBottom: '16px' }} />
+              {file ? (
+                <div style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>{file.name}</div>
+              ) : (
+                <>
+                  <div style={{ fontWeight: 600, marginBottom: '4px' }}>Click to upload or drag and drop</div>
+                  <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>PDF only (Max 5MB)</div>
+                </>
+              )}
+            </div>
+          </div>
+
+          <button disabled={loading} type="submit" className="btn-primary" style={{ padding: '16px', borderRadius: '12px', fontSize: '1.1rem', opacity: loading ? 0.7 : 1, border: 'none', cursor: 'pointer' }}>
+            {loading ? 'Analyzing with Gemini AI...' : 'Analyze My Resume'}
+          </button>
+        </form>
+      </div>
+
+      {result && (
+        <div style={{ marginTop: '40px', background: '#fff', padding: '40px', borderRadius: '24px', border: '1px solid var(--card-border)', boxShadow: '0 10px 40px rgba(0,0,0,0.03)' }}>
+          <h3 style={{ fontSize: '1.8rem', marginBottom: '32px' }}>Analysis Results</h3>
+          
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '40px' }}>
+            <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>ATS Match Score</h4>
+              <div style={{ fontSize: '4rem', fontWeight: 800, color: result.atsScore >= 75 ? '#10b981' : result.atsScore >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
+                {result.atsScore}<span style={{ fontSize: '2rem', color: 'var(--text-secondary)' }}>/100</span>
+              </div>
+            </div>
+            <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>Summary</h4>
+              <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{result.analysis?.summary}</p>
+            </div>
+          </div>
+
+          {result.skillComparison && result.skillComparison.length > 0 && (
+            <div style={{ marginBottom: '40px' }}>
+              <h4 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '24px' }}>Target Role Skill Match</h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
+                {result.skillComparison.map((item, idx) => (
+                  <div key={idx} style={{ 
+                    padding: '16px', 
+                    borderRadius: '12px', 
+                    border: `1px solid ${item.present ? '#34d399' : '#f87171'}`,
+                    background: item.present ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px'
+                  }}>
+                    {item.present ? <CheckCircle className="w-5 h-5" style={{ color: '#10b981' }} /> : <AlertTriangle className="w-5 h-5" style={{ color: '#ef4444' }} />}
+                    <span style={{ fontWeight: 600, color: item.present ? '#047857' : '#b91c1c' }}>{item.skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+            <div>
+              <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#10b981', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
+                <CheckCircle className="w-6 h-6" /> Strong Areas
+              </h4>
+              <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {result.strongAreas?.map((area, i) => (
+                  <li key={i} style={{ padding: '16px', background: 'rgba(16, 185, 129, 0.1)', color: '#047857', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{area}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#ef4444', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
+                <AlertTriangle className="w-6 h-6" /> Priority Gaps
+              </h4>
+              <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {result.priorityGaps?.map((gap, i) => (
+                  <li key={i} style={{ padding: '16px', background: 'rgba(239, 68, 68, 0.1)', color: '#b91c1c', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{gap}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login');
+    }
+  }, [navigate]);
+
   const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
     navigate('/');
   };
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-5 h-5" /> },
-    { id: 'resumes', label: 'Resumes', icon: <FileText className="w-5 h-5" /> },
+    { id: 'resumes', label: 'My Resumes', icon: <FileText className="w-5 h-5" /> },
     { id: 'roadmaps', label: 'Roadmaps', icon: <Map className="w-5 h-5" /> },
     { id: 'assessments', label: 'Assessments', icon: <Award className="w-5 h-5" /> },
     { id: 'settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
@@ -21,8 +347,7 @@ function Dashboard() {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-color)' }}>
-      {/* Sidebar */}
-      <aside style={{ width: '250px', background: '#fff', borderRight: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', padding: '24px 0' }}>
+      <aside style={{ width: '250px', background: '#fff', borderRight: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', padding: '24px 0', position: 'sticky', top: 0, height: '100vh' }}>
         <div style={{ padding: '0 24px', display: 'flex', alignItems: 'center', marginBottom: '40px', overflow: 'hidden' }}>
           <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(3.5)', transformOrigin: 'left center' }} />
         </div>
@@ -44,7 +369,9 @@ function Dashboard() {
                 fontWeight: 600,
                 color: activeTab === tab.id ? 'var(--accent-primary)' : 'var(--text-secondary)',
                 background: activeTab === tab.id ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
-                transition: 'all 0.2s ease'
+                transition: 'all 0.2s ease',
+                border: 'none',
+                cursor: 'pointer'
               }}
             >
               {tab.icon}
@@ -66,7 +393,10 @@ function Dashboard() {
               textAlign: 'left',
               fontSize: '0.95rem',
               fontWeight: 600,
-              color: 'var(--text-secondary)'
+              color: 'var(--text-secondary)',
+              border: 'none',
+              background: 'transparent',
+              cursor: 'pointer'
             }}
           >
             <LogOut className="w-5 h-5" />
@@ -75,22 +405,33 @@ function Dashboard() {
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main style={{ flex: 1, padding: '40px' }}>
+      <main style={{ flex: 1, padding: '40px', maxWidth: '1000px', margin: '0 auto' }}>
         <header style={{ marginBottom: '40px' }}>
-          <h1 style={{ fontSize: '2rem', textTransform: 'capitalize' }}>{activeTab}</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Welcome to your Playtree dashboard.</p>
+          <h1 style={{ fontSize: '2rem', textTransform: 'capitalize', marginBottom: '8px' }}>
+            {tabs.find(t => t.id === activeTab)?.label}
+          </h1>
+          <p style={{ color: 'var(--text-secondary)' }}>
+            {activeTab === 'overview' ? 'Track your goals and continue your journey.' : 
+             activeTab === 'resumes' ? 'Upload a resume to begin a new analysis.' : 
+             'Manage your career assets and settings.'}
+          </p>
         </header>
 
-        <div className="glass-card" style={{ padding: '40px', background: '#fff', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-            <div style={{ width: '64px', height: '64px', background: '#f8fafc', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
-              {tabs.find(t => t.id === activeTab)?.icon}
+        {activeTab === 'overview' ? (
+          <OverviewDashboardView />
+        ) : activeTab === 'resumes' ? (
+          <ResumeUploadView />
+        ) : (
+          <div className="glass-card" style={{ padding: '40px', background: '#fff', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '16px' }}>
+            <div style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+              <div style={{ width: '64px', height: '64px', background: '#f8fafc', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
+                {tabs.find(t => t.id === activeTab)?.icon}
+              </div>
+              <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '8px' }}>{tabs.find(t => t.id === activeTab)?.label} Content</h3>
+              <p>This section is under construction.</p>
             </div>
-            <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)', marginBottom: '8px' }}>{activeTab} Content</h3>
-            <p>This section is under construction.</p>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
