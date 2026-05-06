@@ -86,13 +86,20 @@ function Landing() {
             <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '500px' }}>
               Stop guessing what companies want. Analyze your resume against real market demand, identify skill gaps, and follow AI-generated learning roadmaps.
             </p>
-            <div className="hero-buttons">
+            <div className="hero-buttons" style={{ marginBottom: '32px' }}>
               <Link to="/login" className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}>
                 Analyze My Resume <ChevronRight className="w-5 h-5" />
               </Link>
               <button className="btn-secondary">
                 View Demo
               </button>
+            </div>
+
+            {/* Product Hunt Badge */}
+            <div style={{ marginTop: '24px' }}>
+              <a href="https://www.producthunt.com/products/playtree-from-confused-to-hired?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-playtree-from-confused-to-hired" target="_blank" rel="noopener noreferrer">
+                <img alt="Playtree — From Confused to Hired - Prepare for your career with AI-powered job readiness tools | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1140190&amp;theme=light&amp;t=1778087619844" />
+              </a>
             </div>
           </motion.div>
 
