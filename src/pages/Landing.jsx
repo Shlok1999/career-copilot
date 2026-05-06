@@ -71,7 +71,7 @@ function Landing() {
       {/* Hero Section - Split Layout */}
       <section className="section" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
         <div className="container hero-grid">
-          
+
           {/* Left Column: Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -104,17 +104,17 @@ function Landing() {
             className="floating"
             style={{ position: 'relative' }}
           >
-            <div style={{ 
-              background: '#ffffff', 
-              border: '1px solid rgba(0,0,0,0.06)', 
-              borderRadius: '24px', 
+            <div style={{
+              background: '#ffffff',
+              border: '1px solid rgba(0,0,0,0.06)',
+              borderRadius: '24px',
               padding: '16px',
               boxShadow: '0 25px 50px -12px rgba(249, 115, 22, 0.15)',
               position: 'relative',
               zIndex: 10
             }}>
               <div style={{ background: '#f8fafc', borderRadius: '16px', padding: '32px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                
+
                 {/* Score Card */}
                 <div className="glass-card" style={{ padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: 'none', flexWrap: 'wrap', gap: '16px' }}>
                   <div>
@@ -128,26 +128,26 @@ function Landing() {
 
                 {/* Gap Analysis */}
                 <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                   <div className="glass-card" style={{ padding: '20px', flex: '1 1 200px', border: 'none' }}>
-                      <h4 style={{ color: '#f43f5e', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem' }}><Zap className="w-4 h-4" /> Priority Gaps</h4>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                        <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>TypeScript (High Demand)</div>
-                        <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>Docker & CI/CD</div>
-                      </div>
-                   </div>
-                   
-                   <div className="glass-card" style={{ padding: '20px', flex: '1 1 200px', border: 'none' }}>
-                      <h4 style={{ color: '#10b981', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem' }}><CheckCircle2 className="w-4 h-4" /> Strong Areas</h4>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                        <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>React.js Ecosystem</div>
-                        <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>Node.js & Express</div>
-                      </div>
-                   </div>
+                  <div className="glass-card" style={{ padding: '20px', flex: '1 1 200px', border: 'none' }}>
+                    <h4 style={{ color: '#f43f5e', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem' }}><Zap className="w-4 h-4" /> Priority Gaps</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>TypeScript (High Demand)</div>
+                      <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>Docker & CI/CD</div>
+                    </div>
+                  </div>
+
+                  <div className="glass-card" style={{ padding: '20px', flex: '1 1 200px', border: 'none' }}>
+                    <h4 style={{ color: '#10b981', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem' }}><CheckCircle2 className="w-4 h-4" /> Strong Areas</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>React.js Ecosystem</div>
+                      <div style={{ padding: '12px', background: 'white', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.05)', fontSize: '0.85rem', fontWeight: 600 }}>Node.js & Express</div>
+                    </div>
+                  </div>
                 </div>
 
               </div>
             </div>
-            
+
             {/* Decorative background for mockup */}
             <div style={{ position: 'absolute', top: '-10%', right: '-10%', width: '120%', height: '120%', background: 'radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%)', zIndex: 1, borderRadius: '50%' }}></div>
           </motion.div>
@@ -164,13 +164,13 @@ function Landing() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
             {features.map((feature, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass-card" 
+                className="glass-card"
                 style={{ padding: '40px', background: '#ffffff' }}
               >
                 <div style={{ marginBottom: '24px', background: 'rgba(249,115,22,0.08)', display: 'inline-flex', padding: '16px', borderRadius: '16px', border: '1px solid rgba(249,115,22,0.1)' }}>
@@ -192,26 +192,26 @@ function Landing() {
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>A simple, AI-driven process to accelerate your career.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '30px' }}>
-             {steps.map((step, idx) => (
-               <motion.div
-                 key={idx}
-                 initial={{ opacity: 0, scale: 0.9 }}
-                 whileInView={{ opacity: 1, scale: 1 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                 className="glass-card"
-                 style={{ padding: '32px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}
-               >
-                 <div style={{ position: 'absolute', top: '-10px', right: '-10px', fontSize: '6rem', fontWeight: 900, color: 'rgba(0,0,0,0.02)', lineHeight: 1 }}>
-                   {step.step}
-                 </div>
-                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent-primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', margin: '0 auto 20px auto', position: 'relative', zIndex: 2, boxShadow: '0 4px 10px rgba(249,115,22,0.4)' }}>
-                   {idx + 1}
-                 </div>
-                 <h4 style={{ fontSize: '1.25rem', marginBottom: '12px', position: 'relative', zIndex: 2 }}>{step.title}</h4>
-                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', position: 'relative', zIndex: 2 }}>{step.desc}</p>
-               </motion.div>
-             ))}
+            {steps.map((step, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="glass-card"
+                style={{ padding: '32px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}
+              >
+                <div style={{ position: 'absolute', top: '-10px', right: '-10px', fontSize: '6rem', fontWeight: 900, color: 'rgba(0,0,0,0.02)', lineHeight: 1 }}>
+                  {step.step}
+                </div>
+                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent-primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', margin: '0 auto 20px auto', position: 'relative', zIndex: 2, boxShadow: '0 4px 10px rgba(249,115,22,0.4)' }}>
+                  {idx + 1}
+                </div>
+                <h4 style={{ fontSize: '1.25rem', marginBottom: '12px', position: 'relative', zIndex: 2 }}>{step.title}</h4>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', position: 'relative', zIndex: 2 }}>{step.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -224,39 +224,38 @@ function Landing() {
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>Start for free, upgrade when you need more power.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', maxWidth: '900px', margin: '0 auto' }}>
-            
+
             {/* Free Plan */}
             <div className="glass-card" style={{ padding: '40px', background: '#fff' }}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Free</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Perfect for getting a baseline check.</p>
               <div style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '24px' }}>$0</div>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Resume Analysis Score</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No Actionable Roadmaps</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No Detailed Gap Reports</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }}/> No MCQ Test Series</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> 3 Resume Analyses</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Basic Roadmap</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }} /> Limited MCQs</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }} /> No Mock Interviews</li>
               </ul>
               <Link to="/signup" className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Started Free</Link>
             </div>
 
-            {/* Pro Plan */}
+            {/* Premium Plan */}
             <div className="glass-card" style={{ padding: '40px', background: 'linear-gradient(180deg, #fff, rgba(249,115,22,0.03))', border: '2px solid var(--accent-primary)', position: 'relative' }}>
-              <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: 'var(--accent-primary)', color: 'white', padding: '4px 16px', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 700 }}>Early Adopter</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Pro</h3>
+              <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: 'var(--accent-primary)', color: 'white', padding: '4px 16px', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 700, whiteSpace: 'nowrap' }}>Coming Soon</div>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Premium</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Everything you need to get hired faster.</p>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', marginBottom: '24px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$1.50</div>
-                <div style={{ color: 'var(--text-secondary)', textDecoration: 'line-through', fontSize: '1.25rem', marginBottom: '4px' }}>$3</div>
-                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/mo</div>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', marginBottom: '8px' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$3</div>
+                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>Lifetime Access</div>
               </div>
+              <p style={{ color: 'var(--accent-primary)', fontSize: '0.9rem', fontWeight: 600, marginBottom: '24px' }}>Waitlist special for first 100 users!</p>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Full Resume Analysis Details</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Detailed Gap Reports</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> AI Learning Roadmaps</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Unlimited MCQ Test Series</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }}/> Report Dashboards</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited Resume Analyses</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Advanced Roadmaps</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited MCQs</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> AI Mock Interviews</li>
               </ul>
-              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Upgrade to Pro</Link>
+              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Join Waitlist</Link>
             </div>
 
           </div>
@@ -286,11 +285,11 @@ function Landing() {
             <div style={{ display: 'flex', alignItems: 'center' }}>
               <img src={logoUrl} alt="Playtree Logo" style={{ height: '50px', width: 'auto', transform: 'scale(2.5)', transformOrigin: 'left center' }} />
             </div>
-            
+
             <div style={{ display: 'flex', gap: '20px', fontSize: '0.9rem' }}>
-               <Link to="/terms" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Terms of Service</Link>
-               <Link to="/privacy" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Privacy Policy</Link>
-               <Link to="/refunds" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Refund Policy</Link>
+              <Link to="/terms" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Terms of Service</Link>
+              <Link to="/privacy" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Privacy Policy</Link>
+              <Link to="/refunds" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Refund Policy</Link>
             </div>
 
             <p style={{ fontSize: '0.9rem' }}>© 2026 Playtree. Built with 🚀 by Shlok Ranjan.</p>

@@ -3,7 +3,7 @@ import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, C
 import { useNavigate } from 'react-router-dom';
 import logoUrl from '../assets/logo_playtree.png';
 
-const OverviewDashboardView = () => {
+const OverviewDashboardView = ({ isPro }) => {
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedReport, setSelectedReport] = useState(null);
@@ -34,7 +34,7 @@ const OverviewDashboardView = () => {
   return (
     <div>
       <h2 style={{ fontSize: '1.5rem', marginBottom: '24px' }}>Your Career Tracks</h2>
-      
+
       {resumes.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', background: '#fff', textAlign: 'center', borderRadius: '16px' }}>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontSize: '1.1rem' }}>You haven't created any tracks yet.</p>
@@ -50,22 +50,27 @@ const OverviewDashboardView = () => {
                   Analyzed on {new Date(resume.createdAt).toLocaleDateString()}
                 </p>
               </div>
-              
+
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', background: '#f8fafc', padding: '16px', borderRadius: '12px' }}>
                 <div style={{ fontSize: '2.5rem', fontWeight: 800, color: resume.atsScore >= 75 ? '#10b981' : resume.atsScore >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
                   {resume.atsScore}
                 </div>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>ATS Match<br/>Score</div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>ATS Match<br />Score</div>
               </div>
 
               <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <button 
+                <button
                   onClick={() => setSelectedReport(resume)}
                   style={{ width: '100%', padding: '12px', borderRadius: '8px', background: '#f1f5f9', border: 'none', fontWeight: 600, color: 'var(--text-primary)', cursor: 'pointer', transition: 'background 0.2s' }}
                 >
                   View Your Report
                 </button>
-                <button className="btn-primary" style={{ width: '100%', padding: '12px', borderRadius: '8px', fontWeight: 600, border: 'none', cursor: 'pointer' }}>
+                <button
+                  disabled={!isPro}
+                  title={!isPro ? "We will bring your journey to you soon!" : ""}
+                  className="btn-primary"
+                  style={{ width: '100%', padding: '12px', borderRadius: '8px', fontWeight: 600, border: 'none', cursor: isPro ? 'pointer' : 'not-allowed', opacity: isPro ? 1 : 0.6 }}
+                >
                   Start Your Journey
                 </button>
               </div>
@@ -77,17 +82,17 @@ const OverviewDashboardView = () => {
       {selectedReport && (
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', backdropFilter: 'blur(5px)' }}>
           <div className="glass-card" style={{ background: '#fff', width: '100%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto', borderRadius: '24px', padding: '40px', position: 'relative' }}>
-            
-            <button 
-              onClick={() => setSelectedReport(null)} 
+
+            <button
+              onClick={() => setSelectedReport(null)}
               style={{ position: 'absolute', top: '24px', right: '24px', background: '#f1f5f9', border: 'none', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
               ✕
             </button>
-            
+
             <h3 style={{ fontSize: '1.8rem', marginBottom: '8px' }}>{selectedReport.targetRole} Report</h3>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Analyzed on {new Date(selectedReport.createdAt).toLocaleDateString()}</p>
-            
+
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '40px' }}>
               <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                 <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>ATS Match Score</h4>
@@ -106,9 +111,9 @@ const OverviewDashboardView = () => {
                 <h4 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '24px' }}>Target Role Skill Match</h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
                   {selectedReport.skillComparison.map((item, idx) => (
-                    <div key={idx} style={{ 
-                      padding: '16px', 
-                      borderRadius: '12px', 
+                    <div key={idx} style={{
+                      padding: '16px',
+                      borderRadius: '12px',
                       border: `1px solid ${item.present ? '#34d399' : '#f87171'}`,
                       background: item.present ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
                       display: 'flex',
@@ -164,7 +169,7 @@ const ResumeUploadView = () => {
     if (!file || !targetRole) {
       return setError('Please provide both a PDF file and a target role.');
     }
-    
+
     setError('');
     setLoading(true);
     setResult(null);
@@ -186,7 +191,7 @@ const ResumeUploadView = () => {
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Failed to analyze resume');
-      
+
       setResult(data);
     } catch (err) {
       setError(err.message);
@@ -211,8 +216,8 @@ const ResumeUploadView = () => {
         <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Target Role</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. Senior Frontend Developer"
@@ -224,13 +229,13 @@ const ResumeUploadView = () => {
           <div>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Upload Resume (PDF)</label>
             <div style={{ position: 'relative', width: '100%', padding: '40px', border: '2px dashed var(--card-border)', borderRadius: '12px', background: '#f8fafc', textAlign: 'center', cursor: 'pointer', transition: 'border 0.2s ease' }}
-                 onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
-                 onDragLeave={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; }}
-                 onDrop={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }}>
-              
-              <input 
-                type="file" 
-                accept="application/pdf" 
+              onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
+              onDragLeave={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; }}
+              onDrop={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--card-border)'; if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }}>
+
+              <input
+                type="file"
+                accept="application/pdf"
                 onChange={(e) => setFile(e.target.files[0])}
                 style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
                 required
@@ -256,7 +261,7 @@ const ResumeUploadView = () => {
       {result && (
         <div style={{ marginTop: '40px', background: '#fff', padding: '40px', borderRadius: '24px', border: '1px solid var(--card-border)', boxShadow: '0 10px 40px rgba(0,0,0,0.03)' }}>
           <h3 style={{ fontSize: '1.8rem', marginBottom: '32px' }}>Analysis Results</h3>
-          
+
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '40px' }}>
             <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>ATS Match Score</h4>
@@ -275,9 +280,9 @@ const ResumeUploadView = () => {
               <h4 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '24px' }}>Target Role Skill Match</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
                 {result.skillComparison.map((item, idx) => (
-                  <div key={idx} style={{ 
-                    padding: '16px', 
-                    borderRadius: '12px', 
+                  <div key={idx} style={{
+                    padding: '16px',
+                    borderRadius: '12px',
                     border: `1px solid ${item.present ? '#34d399' : '#f87171'}`,
                     background: item.present ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
                     display: 'flex',
@@ -322,6 +327,10 @@ const ResumeUploadView = () => {
 
 function Dashboard() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem('user');
+    return saved ? JSON.parse(saved) : null;
+  });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -331,10 +340,63 @@ function Dashboard() {
     }
   }, [navigate]);
 
+  const [loadingWaitlist, setLoadingWaitlist] = useState(false);
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     navigate('/');
+  };
+
+  const handleWaitlist = async () => {
+    try {
+      setLoadingWaitlist(true);
+      const token = localStorage.getItem('token');
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
+      const orderRes = await fetch(`${API_URL}/api/payment/create-order`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const order = await orderRes.json();
+      if (!orderRes.ok) throw new Error(order.message);
+
+      const options = {
+        key: import.meta.env.VITE_RZP_KEY_ID || 'rzp_live_Sm3WrloDwRzmM8',
+        amount: order.amount,
+        currency: order.currency,
+        name: "Playtree",
+        description: "Premium Waitlist (₹249)",
+        order_id: order.id,
+        handler: async function (response) {
+          const verifyRes = await fetch(`${API_URL}/api/payment/verify`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(response)
+          });
+          const verifyData = await verifyRes.json();
+          if (verifyData.success) {
+            const updatedUser = { ...user, isOnWaitlist: true, isPro: true };
+            localStorage.setItem('user', JSON.stringify(updatedUser));
+            setUser(updatedUser);
+            alert('Successfully joined the Premium Waitlist!');
+          }
+        },
+        theme: { color: "#ea580c" }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function () {
+        setLoadingWaitlist(false);
+      });
+      rzp.open();
+    } catch (err) {
+      alert(err.message);
+      setLoadingWaitlist(false);
+    }
   };
 
   const tabs = [
@@ -381,6 +443,21 @@ function Dashboard() {
         </nav>
 
         <div style={{ padding: '0 12px', marginTop: 'auto' }}>
+          {!user?.isOnWaitlist && (
+            <div style={{ background: 'linear-gradient(135deg, #f59e0b, #ea580c)', padding: '16px', borderRadius: '12px', color: '#fff', marginBottom: '16px' }}>
+              <h4 style={{ fontWeight: 700, marginBottom: '8px', fontSize: '0.95rem' }}>Premium is Coming!</h4>
+              <p style={{ fontSize: '0.8rem', marginBottom: '12px', opacity: 0.9 }}>Join the waitlist for $3 lifetime access (first 100 users).</p>
+              <button disabled={loadingWaitlist} onClick={handleWaitlist} style={{ width: '100%', padding: '8px', borderRadius: '6px', background: '#fff', color: '#ea580c', border: 'none', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem' }}>
+                {loadingWaitlist ? 'Joining...' : 'Join Waitlist (₹249)'}
+              </button>
+            </div>
+          )}
+          {user?.isOnWaitlist && (
+            <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid #10b981', padding: '16px', borderRadius: '12px', color: '#047857', marginBottom: '16px' }}>
+              <h4 style={{ fontWeight: 700, marginBottom: '8px', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle className="w-4 h-4" /> Waitlist Joined!</h4>
+              <p style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>Thank you! We will bring the learning track for your dream job in less than 3 days. As an early adopter, you have secured lifetime access for just $3!</p>
+            </div>
+          )}
           <button
             onClick={handleLogout}
             style={{
@@ -411,14 +488,14 @@ function Dashboard() {
             {tabs.find(t => t.id === activeTab)?.label}
           </h1>
           <p style={{ color: 'var(--text-secondary)' }}>
-            {activeTab === 'overview' ? 'Track your goals and continue your journey.' : 
-             activeTab === 'resumes' ? 'Upload a resume to begin a new analysis.' : 
-             'Manage your career assets and settings.'}
+            {activeTab === 'overview' ? 'Track your goals and continue your journey.' :
+              activeTab === 'resumes' ? 'Upload a resume to begin a new analysis.' :
+                'Manage your career assets and settings.'}
           </p>
         </header>
 
         {activeTab === 'overview' ? (
-          <OverviewDashboardView />
+          <OverviewDashboardView isPro={user?.isPro} />
         ) : activeTab === 'resumes' ? (
           <ResumeUploadView />
         ) : (
