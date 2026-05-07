@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle } from 'lucide-react';
+import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import logoUrl from '../assets/logo_playtree.png';
 
@@ -160,13 +160,33 @@ const OverviewDashboardView = ({ isPro }) => {
 const ResumeUploadView = () => {
   const [file, setFile] = useState(null);
   const [targetRole, setTargetRole] = useState('');
+  const [customRole, setCustomRole] = useState('');
+  const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    const fetchRoles = async () => {
+      try {
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        const res = await fetch(`${API_URL}/api/roles`);
+        const data = await res.json();
+        if (res.ok) {
+          setRoles(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch roles:", err);
+      }
+    };
+    fetchRoles();
+  }, []);
+
   const handleUpload = async (e) => {
     e.preventDefault();
-    if (!file || !targetRole) {
+    const finalRole = targetRole === 'other' ? customRole : targetRole;
+
+    if (!file || !finalRole) {
       return setError('Please provide both a PDF file and a target role.');
     }
 
@@ -174,9 +194,23 @@ const ResumeUploadView = () => {
     setLoading(true);
     setResult(null);
 
+    // Save custom role to db if needed
+    if (targetRole === 'other' && customRole) {
+      try {
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        await fetch(`${API_URL}/api/roles`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: customRole })
+        });
+      } catch (err) {
+        console.error("Failed to save custom role:", err);
+      }
+    }
+
     const formData = new FormData();
     formData.append('resume', file);
-    formData.append('targetRole', targetRole);
+    formData.append('targetRole', finalRole);
 
     try {
       const token = localStorage.getItem('token');
@@ -216,14 +250,29 @@ const ResumeUploadView = () => {
         <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600 }}>Target Role</label>
-            <input
-              type="text"
+            <select
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              placeholder="e.g. Senior Frontend Developer"
-              style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--card-border)', background: '#f8fafc', fontSize: '1rem', outline: 'none' }}
+              style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--card-border)', background: '#f8fafc', fontSize: '1rem', outline: 'none', marginBottom: targetRole === 'other' ? '16px' : '0' }}
               required
-            />
+            >
+              <option value="" disabled>Select your target role</option>
+              {roles.map((role) => (
+                <option key={role._id} value={role.name}>{role.name}</option>
+              ))}
+              <option value="other">Other</option>
+            </select>
+            
+            {targetRole === 'other' && (
+              <input
+                type="text"
+                value={customRole}
+                onChange={(e) => setCustomRole(e.target.value)}
+                placeholder="Enter your custom role (e.g. Data Scientist)"
+                style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--card-border)', background: '#f8fafc', fontSize: '1rem', outline: 'none' }}
+                required
+              />
+            )}
           </div>
 
           <div>
@@ -319,6 +368,97 @@ const ResumeUploadView = () => {
               </ul>
             </div>
           </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const RoadmapView = () => {
+  const [resumes, setResumes] = useState([]);
+  const [expandedResume, setExpandedResume] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchResumes = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+        const res = await fetch(`${API_URL}/api/resume`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (res.ok) {
+          setResumes(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch resumes:", err);
+      }
+    };
+    fetchResumes();
+  }, []);
+
+  return (
+    <div>
+      <h2 style={{ fontSize: '1.5rem', marginBottom: '8px', textTransform: 'capitalize' }}>Your Dream Career Roadmap</h2>
+      <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Personalized skill maps based on your resume analyses.</p>
+      
+      {resumes.length === 0 ? (
+        <div className="glass-card" style={{ padding: '40px', background: '#fff', textAlign: 'center', borderRadius: '16px' }}>
+          <p style={{ color: 'var(--text-secondary)' }}>You haven't analyzed any resumes yet. Upload a resume to get your personalized roadmap!</p>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {resumes.map(resume => (
+            <div key={resume._id} className="glass-card" style={{ background: '#fff', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
+              <div 
+                onClick={() => setExpandedResume(expandedResume === resume._id ? null : resume._id)}
+                style={{ padding: '24px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: expandedResume === resume._id ? '#f8fafc' : '#fff' }}
+              >
+                <div>
+                  <h3 style={{ fontSize: '1.25rem', marginBottom: '4px' }}>{resume.targetRole} Track</h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Analyzed on {new Date(resume.createdAt).toLocaleDateString()} • {resume.skillComparison?.length || 0} skills mapped</p>
+                </div>
+                <div style={{ transform: expandedResume === resume._id ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>
+                  <ChevronRight className="w-6 h-6" style={{ color: 'var(--text-secondary)' }} />
+                </div>
+              </div>
+              
+              {expandedResume === resume._id && (
+                <div style={{ padding: '24px', borderTop: '1px solid var(--card-border)' }}>
+                  {(!resume.skillComparison || resume.skillComparison.length === 0) ? (
+                    <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>No skills mapped for this role yet.</p>
+                  ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                      {resume.skillComparison.map((item, idx) => (
+                        <div key={idx} style={{ 
+                          padding: '16px', 
+                          border: `1px solid ${item.present ? '#34d399' : 'var(--card-border)'}`, 
+                          borderRadius: '12px', 
+                          background: item.present ? 'rgba(16, 185, 129, 0.05)' : '#f8fafc', 
+                          display: 'flex', 
+                          flexDirection: 'column', 
+                          gap: '16px' 
+                        }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <h4 style={{ fontSize: '1.05rem', fontWeight: 600 }}>{item.skill}</h4>
+                            {item.present && <CheckCircle className="w-4 h-4" style={{ color: '#10b981' }} />}
+                          </div>
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); navigate(`/course/${resume._id}/${encodeURIComponent(item.skill)}`); }}
+                            className={item.present ? "btn-secondary" : "btn-primary"} 
+                            style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '0.9rem', width: '100%', border: item.present ? '1px solid #10b981' : 'none', color: item.present ? '#047857' : undefined, background: item.present ? '#fff' : undefined, cursor: 'pointer' }}
+                          >
+                            {item.present ? 'Review Skill' : 'Start Learning'}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -498,6 +638,8 @@ function Dashboard() {
           <OverviewDashboardView isPro={user?.isPro} />
         ) : activeTab === 'resumes' ? (
           <ResumeUploadView />
+        ) : activeTab === 'roadmaps' ? (
+          <RoadmapView />
         ) : (
           <div className="glass-card" style={{ padding: '40px', background: '#fff', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '16px' }}>
             <div style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
