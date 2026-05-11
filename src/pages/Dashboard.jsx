@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle, ChevronRight } from 'lucide-react';
+import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle, ChevronRight, XCircle, Search, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import logoUrl from '../assets/logo_playtree.png';
 
@@ -157,6 +157,13 @@ const OverviewDashboardView = ({ isPro }) => {
   );
 };
 
+const CheckItem = ({ label, present }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: present ? 'rgba(16,185,129,0.05)' : 'rgba(239,68,68,0.05)', border: `1px solid ${present ? '#34d399' : '#f87171'}`, borderRadius: '8px' }}>
+    {present ? <CheckCircle className="w-5 h-5" style={{ color: '#10b981' }}/> : <XCircle className="w-5 h-5" style={{ color: '#ef4444' }}/>}
+    <span style={{ fontSize: '0.95rem', fontWeight: 500, color: present ? '#047857' : '#b91c1c' }}>{label}</span>
+  </div>
+);
+
 const ResumeUploadView = () => {
   const [file, setFile] = useState(null);
   const [targetRole, setTargetRole] = useState('');
@@ -165,6 +172,7 @@ const ResumeUploadView = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [parsingStep, setParsingStep] = useState(0);
 
   useEffect(() => {
     const fetchRoles = async () => {
@@ -192,7 +200,13 @@ const ResumeUploadView = () => {
 
     setError('');
     setLoading(true);
+    setParsingStep(1);
     setResult(null);
+
+    // Simulate parsing steps while waiting
+    const interval = setInterval(() => {
+      setParsingStep(prev => (prev < 4 ? prev + 1 : prev));
+    }, 2500);
 
     // Save custom role to db if needed
     if (targetRole === 'other' && customRole) {
@@ -203,9 +217,7 @@ const ResumeUploadView = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: customRole })
         });
-      } catch (err) {
-        console.error("Failed to save custom role:", err);
-      }
+      } catch (err) {}
     }
 
     const formData = new FormData();
@@ -226,13 +238,167 @@ const ResumeUploadView = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Failed to analyze resume');
 
+      clearInterval(interval);
+      setParsingStep(5);
       setResult(data);
     } catch (err) {
+      clearInterval(interval);
       setError(err.message);
     } finally {
       setLoading(false);
     }
   };
+
+  if (loading) {
+    const fileUrl = file ? URL.createObjectURL(file) : '';
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', height: 'calc(100vh - 120px)' }}>
+        <div className="glass-card" style={{ background: '#fff', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--card-border)' }}>
+          <iframe src={fileUrl} width="100%" height="100%" style={{ border: 'none' }} title="Resume Preview" />
+        </div>
+        
+        <div className="glass-card" style={{ padding: '40px', background: '#fff', borderRadius: '16px', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column' }}>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Loader2 className="w-6 h-6" style={{ color: 'var(--accent-primary)', animation: 'spin 2s linear infinite' }} />
+            Analyzing Resume
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>We are matching your profile against real market data.</p>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+               {parsingStep > 1 ? <CheckCircle className="w-6 h-6" style={{ color: '#10b981' }}/> : (parsingStep === 1 ? <Loader2 className="w-6 h-6" style={{ color: 'var(--accent-primary)', animation: 'spin 2s linear infinite' }}/> : <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #e2e8f0' }} />)}
+               <span style={{ fontSize: '1.1rem', color: parsingStep >= 1 ? '#000' : 'var(--text-secondary)', fontWeight: parsingStep === 1 ? 600 : 400 }}>Extracting PDF text...</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+               {parsingStep > 2 ? <CheckCircle className="w-6 h-6" style={{ color: '#10b981' }}/> : (parsingStep === 2 ? <Loader2 className="w-6 h-6" style={{ color: 'var(--accent-primary)', animation: 'spin 2s linear infinite' }}/> : <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #e2e8f0' }} />)}
+               <span style={{ fontSize: '1.1rem', color: parsingStep >= 2 ? '#000' : 'var(--text-secondary)', fontWeight: parsingStep === 2 ? 600 : 400 }}>Identifying GitHub & Portfolio...</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+               {parsingStep > 3 ? <CheckCircle className="w-6 h-6" style={{ color: '#10b981' }}/> : (parsingStep === 3 ? <Loader2 className="w-6 h-6" style={{ color: 'var(--accent-primary)', animation: 'spin 2s linear infinite' }}/> : <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #e2e8f0' }} />)}
+               <span style={{ fontSize: '1.1rem', color: parsingStep >= 3 ? '#000' : 'var(--text-secondary)', fontWeight: parsingStep === 3 ? 600 : 400 }}>Scanning Projects & Experience...</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+               {parsingStep > 4 ? <CheckCircle className="w-6 h-6" style={{ color: '#10b981' }}/> : (parsingStep === 4 ? <Loader2 className="w-6 h-6" style={{ color: 'var(--accent-primary)', animation: 'spin 2s linear infinite' }}/> : <div style={{ width: '24px', height: '24px', borderRadius: '50%', border: '2px solid #e2e8f0' }} />)}
+               <span style={{ fontSize: '1.1rem', color: parsingStep >= 4 ? '#000' : 'var(--text-secondary)', fontWeight: parsingStep === 4 ? 600 : 400 }}>Generating Market Match Score...</span>
+            </div>
+          </div>
+          
+          <div style={{ marginTop: 'auto', padding: '16px', background: '#f8fafc', borderRadius: '12px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+            This usually takes 10-15 seconds.
+          </div>
+          <style>{`
+            @keyframes spin { 100% { transform: rotate(360deg); } }
+          `}</style>
+        </div>
+      </div>
+    );
+  }
+
+  if (result) {
+    const fileUrl = file ? URL.createObjectURL(file) : '';
+    const m = result.marketAnalysis || {};
+    const checks = result.basicChecks || {};
+    
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', height: 'calc(100vh - 120px)' }}>
+        <div className="glass-card" style={{ background: '#fff', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--card-border)' }}>
+          <iframe src={fileUrl} width="100%" height="100%" style={{ border: 'none' }} title="Resume Preview" />
+        </div>
+        
+        <div className="glass-card" style={{ background: '#fff', borderRadius: '16px', border: '1px solid var(--card-border)', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '24px 32px', borderBottom: '1px solid var(--card-border)', position: 'sticky', top: 0, background: '#fff', zIndex: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h2 style={{ fontSize: '1.5rem', margin: 0 }}>Market Analysis Report</h2>
+            <button onClick={() => setResult(null)} className="btn-secondary" style={{ padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', border: '1px solid var(--card-border)', background: '#fff' }}>Analyze Another</button>
+          </div>
+          
+          <div style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            
+            <div>
+              <h3 style={{ fontSize: '1.1rem', marginBottom: '16px', color: 'var(--text-secondary)' }}>Basic Structure Checks</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                 <CheckItem label="GitHub Links" present={checks.hasGithub} />
+                 <CheckItem label="Portfolio / Personal Site" present={checks.hasPortfolio} />
+                 <CheckItem label="Projects Section" present={checks.hasProjects} />
+                 <CheckItem label="Experience Section" present={checks.hasExperience} />
+              </div>
+            </div>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px' }}>
+              <div style={{ padding: '24px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Market Match</div>
+                <div style={{ fontSize: '3rem', fontWeight: 800, color: (m.atsScore || result.atsScore) >= 75 ? '#10b981' : (m.atsScore || result.atsScore) >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
+                  {m.atsScore || result.atsScore}<span style={{ fontSize: '1.5rem', color: 'var(--text-secondary)' }}>/100</span>
+                </div>
+              </div>
+              <div style={{ padding: '24px', background: '#f8fafc', borderRadius: '16px' }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Executive Summary</div>
+                <p style={{ fontSize: '1rem', lineHeight: 1.5 }}>{m.executiveSummary || result.analysis?.summary}</p>
+              </div>
+            </div>
+            
+            {m.strongestAreas?.length > 0 && (
+              <div>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle className="w-5 h-5" style={{color: '#10b981'}}/> Strongest Areas</h3>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px', listStyle: 'none', padding: 0 }}>
+                   {m.strongestAreas.map((area, i) => (
+                     <li key={i} style={{ padding: '16px', background: 'rgba(16,185,129,0.05)', color: '#047857', borderRadius: '12px', fontSize: '0.95rem' }}>{area}</li>
+                   ))}
+                </ul>
+              </div>
+            )}
+            
+            {m.missingHighImpactSkills?.length > 0 && (
+              <div>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}><AlertTriangle className="w-5 h-5" style={{color: '#ef4444'}}/> Critical Missing Skills</h3>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px', listStyle: 'none', padding: 0 }}>
+                   {m.missingHighImpactSkills.map((gap, i) => (
+                     <li key={i} style={{ padding: '16px', background: 'rgba(239,68,68,0.05)', color: '#b91c1c', borderRadius: '12px', fontSize: '0.95rem' }}>{gap}</li>
+                   ))}
+                </ul>
+              </div>
+            )}
+            
+            {m.seniorityGaps?.length > 0 && (
+              <div>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}><AlertTriangle className="w-5 h-5" style={{color: '#f59e0b'}}/> Seniority Gaps</h3>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px', listStyle: 'none', padding: 0 }}>
+                   {m.seniorityGaps.map((gap, i) => (
+                     <li key={i} style={{ padding: '16px', background: 'rgba(245,158,11,0.05)', color: '#b45309', borderRadius: '12px', fontSize: '0.95rem' }}>{gap}</li>
+                   ))}
+                </ul>
+              </div>
+            )}
+            
+            {m.rolePositioning && (
+              <div style={{ padding: '24px', background: '#f8fafc', borderRadius: '16px' }}>
+                <h3 style={{ fontSize: '1.1rem', marginBottom: '8px' }}>Role Positioning</h3>
+                <p style={{ fontSize: '0.95rem', lineHeight: 1.5 }}>{m.rolePositioning}</p>
+              </div>
+            )}
+            
+            {m.prioritizedRecommendations?.length > 0 && (
+              <div>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '16px' }}>Actionable Recommendations</h3>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingLeft: '20px' }}>
+                   {m.prioritizedRecommendations.map((rec, i) => (
+                     <li key={i} style={{ fontSize: '0.95rem', lineHeight: 1.5, marginBottom: '8px' }}>{rec}</li>
+                   ))}
+                </ul>
+              </div>
+            )}
+            
+            {m.finalHiringReadinessSummary && (
+              <div style={{ padding: '24px', background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.2)', borderRadius: '16px' }}>
+                <h3 style={{ fontSize: '1.1rem', marginBottom: '8px', color: '#1d4ed8' }}>Hiring Readiness Summary</h3>
+                <p style={{ fontSize: '0.95rem', lineHeight: 1.5, color: '#1e3a8a' }}>{m.finalHiringReadinessSummary}</p>
+              </div>
+            )}
+            
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -301,75 +467,11 @@ const ResumeUploadView = () => {
             </div>
           </div>
 
-          <button disabled={loading} type="submit" className="btn-primary" style={{ padding: '16px', borderRadius: '12px', fontSize: '1.1rem', opacity: loading ? 0.7 : 1, border: 'none', cursor: 'pointer' }}>
-            {loading ? 'Analyzing with Gemini AI...' : 'Analyze My Resume'}
+          <button disabled={loading} type="submit" className="btn-primary" style={{ padding: '16px', borderRadius: '12px', fontSize: '1.1rem', border: 'none', cursor: 'pointer' }}>
+            Analyze My Resume
           </button>
         </form>
       </div>
-
-      {result && (
-        <div style={{ marginTop: '40px', background: '#fff', padding: '40px', borderRadius: '24px', border: '1px solid var(--card-border)', boxShadow: '0 10px 40px rgba(0,0,0,0.03)' }}>
-          <h3 style={{ fontSize: '1.8rem', marginBottom: '32px' }}>Analysis Results</h3>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '40px' }}>
-            <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>ATS Match Score</h4>
-              <div style={{ fontSize: '4rem', fontWeight: 800, color: result.atsScore >= 75 ? '#10b981' : result.atsScore >= 50 ? '#f59e0b' : '#ef4444', lineHeight: 1 }}>
-                {result.atsScore}<span style={{ fontSize: '2rem', color: 'var(--text-secondary)' }}>/100</span>
-              </div>
-            </div>
-            <div style={{ padding: '32px', background: '#f8fafc', borderRadius: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <h4 style={{ color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: 600 }}>Summary</h4>
-              <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: 'var(--text-primary)' }}>{result.analysis?.summary}</p>
-            </div>
-          </div>
-
-          {result.skillComparison && result.skillComparison.length > 0 && (
-            <div style={{ marginBottom: '40px' }}>
-              <h4 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '24px' }}>Target Role Skill Match</h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
-                {result.skillComparison.map((item, idx) => (
-                  <div key={idx} style={{
-                    padding: '16px',
-                    borderRadius: '12px',
-                    border: `1px solid ${item.present ? '#34d399' : '#f87171'}`,
-                    background: item.present ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px'
-                  }}>
-                    {item.present ? <CheckCircle className="w-5 h-5" style={{ color: '#10b981' }} /> : <AlertTriangle className="w-5 h-5" style={{ color: '#ef4444' }} />}
-                    <span style={{ fontWeight: 600, color: item.present ? '#047857' : '#b91c1c' }}>{item.skill}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
-            <div>
-              <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#10b981', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
-                <CheckCircle className="w-6 h-6" /> Strong Areas
-              </h4>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {result.strongAreas?.map((area, i) => (
-                  <li key={i} style={{ padding: '16px', background: 'rgba(16, 185, 129, 0.1)', color: '#047857', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{area}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#ef4444', marginBottom: '24px', fontSize: '1.2rem', fontWeight: 600 }}>
-                <AlertTriangle className="w-6 h-6" /> Priority Gaps
-              </h4>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {result.priorityGaps?.map((gap, i) => (
-                  <li key={i} style={{ padding: '16px', background: 'rgba(239, 68, 68, 0.1)', color: '#b91c1c', borderRadius: '12px', fontSize: '1rem', fontWeight: 500 }}>{gap}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
