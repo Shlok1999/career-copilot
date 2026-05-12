@@ -6,11 +6,11 @@
   --accent-primary: #f97316;
   --accent-secondary: #fb923c;
   --accent-tertiary: #ea580c;
-  
+
   --card-bg: #ffffff;
-  --card-border: rgba(0, 0, 0, 0.06);
-  --card-hover-border: rgba(249, 115, 22, 0.3);
-  
+  --card-border: #e2e8f0;
+  --card-hover-border: #cbd5e1;
+
   --font-heading: 'Nunito', sans-serif;
   --font-body: 'Inter', sans-serif;
 }
@@ -24,7 +24,7 @@
 body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
-  background-image: 
+  background-image:
     linear-gradient(var(--grid-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
   background-size: 30px 30px;
@@ -35,7 +35,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 800;
   line-height: 1.2;
@@ -65,52 +70,53 @@ button {
 .glass-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 20px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .glass-card:hover {
   border-color: var(--card-hover-border);
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px -10px rgba(249, 115, 22, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: var(--accent-primary);
   color: white;
-  padding: 14px 32px;
-  border-radius: 9999px; /* Pill shape */
-  font-weight: 700;
-  font-size: 1rem;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
   transition: all 0.2s ease;
-  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
-  font-family: var(--font-heading);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-family: var(--font-body);
 }
 
 .btn-primary:hover {
-  transform: scale(1.03) translateY(-2px);
-  box-shadow: 0 12px 25px rgba(249, 115, 22, 0.35);
+  background: var(--accent-tertiary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondary {
   background: #ffffff;
   color: var(--text-primary);
-  padding: 14px 32px;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-size: 1rem;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
   border: 1px solid var(--card-border);
   transition: all 0.2s ease;
-  font-family: var(--font-heading);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  font-family: var(--font-body);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .btn-secondary:hover {
   background: #f8fafc;
-  border-color: rgba(249, 115, 22, 0.2);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .container {
@@ -140,9 +146,17 @@ button {
 
 /* Animations */
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .floating {
@@ -214,17 +228,17 @@ button {
     text-align: center;
     gap: 40px;
   }
-  
-  .hero-grid > div:first-child {
+
+  .hero-grid>div:first-child {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  
+
   h1 {
     font-size: 2.8rem !important;
   }
-  
+
   .cta-title {
     font-size: 2.5rem !important;
   }
@@ -232,11 +246,11 @@ button {
   .section {
     padding: 60px 0;
   }
-  
+
   .responsive-nav-links {
     display: none;
   }
-  
+
   .responsive-nav-mobile-btn {
     display: block;
     background: var(--text-primary);
