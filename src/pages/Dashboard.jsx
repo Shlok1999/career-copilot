@@ -934,8 +934,7 @@ export function Dashboard() {
         '--desktop-transform': 'translateX(0)',
       }} className="sidebar">
         <div style={{ padding: '0 24px', display: 'flex', alignItems: 'center', marginBottom: '40px' }}>
-          <img src={logoUrl} alt="Playtree Logo" style={{ height: '32px', width: 'auto', objectFit: 'contain' }} />
-          <span style={{ marginLeft: '12px', fontWeight: 800, fontSize: '1.2rem', color: 'var(--text-primary)' }}>Playtree</span>
+          <img src={logoUrl} alt="Playtree Logo" style={{ height: '40px', width: 'auto', transform: 'scale(1.8)', transformOrigin: 'left center' }} />
         </div>
 
         <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>

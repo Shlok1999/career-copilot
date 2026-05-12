@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FileText, TrendingUp, Target, RefreshCw, Map, Award, ChevronRight, Zap, CheckCircle2 } from 'lucide-react';
@@ -45,6 +45,8 @@ const steps = [
 ];
 
 function Landing() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div style={{ position: 'relative', overflow: 'hidden' }}>
       {/* Background Orbs */}
@@ -56,15 +58,20 @@ function Landing() {
       <nav style={{ padding: '24px 0', borderBottom: '1px solid rgba(0,0,0,0.04)', background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(3)', transformOrigin: 'left center' }} />
+            <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(2)', transformOrigin: 'left center' }} />
           </div>
-          <div className="responsive-nav-links">
-            <a href="#features" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Features</a>
-            <a href="#pricing" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Pricing</a>
+          <div className={`responsive-nav-links ${isMenuOpen ? 'active' : ''}`}>
+            <a href="#features" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Features</a>
+            <a href="#pricing" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Pricing</a>
             <Link to="/login" className="btn-secondary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Log in</Link>
             <Link to="/signup" className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign up</Link>
           </div>
-          <button className="responsive-nav-mobile-btn">Menu</button>
+          <button 
+            className="responsive-nav-mobile-btn"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? 'Close' : 'Menu'}
+          </button>
         </div>
       </nav>
 
@@ -252,7 +259,7 @@ function Landing() {
               <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Premium</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Everything you need to get hired faster.</p>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', marginBottom: '8px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$3</div>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$1</div>
                 <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>Lifetime Access</div>
               </div>
               <p style={{ color: 'var(--accent-primary)', fontSize: '0.9rem', fontWeight: 600, marginBottom: '24px' }}>Waitlist special for first 100 users!</p>
@@ -290,7 +297,7 @@ function Landing() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <img src={logoUrl} alt="Playtree Logo" style={{ height: '50px', width: 'auto', transform: 'scale(2.5)', transformOrigin: 'left center' }} />
+              <img src={logoUrl} alt="Playtree Logo" style={{ height: '50px', width: 'auto', transform: 'scale(1.8)', transformOrigin: 'left center' }} />
             </div>
 
             <div style={{ display: 'flex', gap: '20px', fontSize: '0.9rem' }}>
