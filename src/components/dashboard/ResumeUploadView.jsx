@@ -298,11 +298,11 @@ export const ResumeUploadView = () => {
               {!isPro && (
                 <div style={{ position: 'absolute', top: '10%', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
                   <div style={{ background: '#fff', padding: '32px', borderRadius: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', textAlign: 'center', maxWidth: '400px', border: '1px solid var(--card-border)' }}>
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'var(--text-primary)' }}>Premium is Coming!</h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Upgrade for $1 lifetime access (first 100 users).</p>
+                    <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'var(--text-primary)' }}>Unlock Full Report</h3>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Get deep seniority gap analysis and personalized resume writing enhancements.</p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
-                      <button onClick={() => handleWaitlist('basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}>
+                      <button onClick={() => handleWaitlist(99, 'basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                           <span>Upgrade to Premium</span>
                           <span>₹99</span>

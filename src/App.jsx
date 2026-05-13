@@ -14,6 +14,7 @@ import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import Refund from './pages/Refund';
 import ForgotPassword from './pages/ForgotPassword';
+import AdminPanel from './pages/AdminPanel';
 import ResetPassword from './pages/ResetPassword';
 import { Navigate } from 'react-router-dom';
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
+        <Route path="/super-adminalpha" element={<AdminPanel />} />
         <Route path="/dashboard" element={<Dashboard />}>
           <Route index element={<Navigate to="overview" replace />} />
           <Route path="overview" element={<OverviewDashboardView />} />

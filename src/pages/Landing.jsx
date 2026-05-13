@@ -239,37 +239,39 @@ function Landing() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', maxWidth: '900px', margin: '0 auto' }}>
 
-            {/* Free Plan */}
+            {/* Basic Pro Plan */}
             <div className="glass-card" style={{ padding: '40px', background: '#fff' }}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Free</h3>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Perfect for getting a baseline check.</p>
-              <div style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '24px' }}>$0</div>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Basic Pro</h3>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Get a deep dive into your resume.</p>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', marginBottom: '24px' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹99</div>
+                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/resume</div>
+              </div>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> 3 Resume Analyses</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Basic Roadmap</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }} /> Limited MCQs</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--text-secondary)' }}><Zap className="w-5 h-5" style={{ opacity: 0.3 }} /> No Mock Interviews</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Detailed Score Breakdown</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Seniority Gap Analysis</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Evidence-based Feedback</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Missing Keywords Check</li>
               </ul>
-              <Link to="/signup" className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Started Free</Link>
+              <Link to="/signup" className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Analyze Resume</Link>
             </div>
 
-            {/* Premium Plan */}
+            {/* Full Access Plan */}
             <div className="glass-card" style={{ padding: '40px', background: 'linear-gradient(180deg, #fff, rgba(249,115,22,0.03))', border: '2px solid var(--accent-primary)', position: 'relative' }}>
-              <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: 'var(--accent-primary)', color: 'white', padding: '4px 16px', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 700, whiteSpace: 'nowrap' }}>Coming Soon</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Premium</h3>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Everything you need to get hired faster.</p>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', marginBottom: '8px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>$1</div>
-                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>Lifetime Access</div>
+              <div style={{ position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)', background: 'var(--accent-primary)', color: 'white', padding: '4px 16px', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 700, whiteSpace: 'nowrap' }}>Best Value</div>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Full Access</h3>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Complete career preparation module.</p>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', marginBottom: '24px' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹149</div>
+                <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/month</div>
               </div>
-              <p style={{ color: 'var(--accent-primary)', fontSize: '0.9rem', fontWeight: 600, marginBottom: '24px' }}>Waitlist special for first 100 users!</p>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited Resume Analyses</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Advanced Roadmaps</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited MCQs</li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> AI Mock Interviews</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Everything in Basic Pro</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Interactive Career Roadmaps</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited MCQ Assessments</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Scheduled Learning Tracking</li>
               </ul>
-              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Join Waitlist</Link>
+              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Full Access</Link>
             </div>
 
           </div>

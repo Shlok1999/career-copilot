@@ -82,7 +82,7 @@ export const DashboardSidebar = ({
         {user?.isOnWaitlist && (
           <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid #10b981', padding: '16px', borderRadius: '12px', color: '#047857', marginBottom: '16px' }}>
             <h4 style={{ fontWeight: 700, marginBottom: '8px', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle className="w-4 h-4" /> Waitlist Joined!</h4>
-            <p style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>Thank you! As an early adopter, you have secured lifetime access for just $1!</p>
+            <p style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>Thank you! You have secured early access to our premium features.</p>
           </div>
         )}
         <button

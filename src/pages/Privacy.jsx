@@ -25,7 +25,7 @@ function Privacy() {
 
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>3. Data Security</h2>
-            <p>We implement standard security measures to protect your information. Your data is stored securely using Appwrite infrastructure. However, no method of transmission over the Internet is 100% secure.</p>
+            <p>We implement standard security measures to protect your information. Your data is stored securely using our cloud database infrastructure. However, no method of transmission over the Internet is 100% secure.</p>
           </section>
 
           <section>

@@ -11,16 +11,16 @@ function Refund() {
         </Link>
         <h1 style={{ fontSize: '3rem', marginBottom: '24px' }}>Refund Policy</h1>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Last updated: May 2026</p>
-        
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', color: 'var(--text-primary)', lineHeight: 1.8 }}>
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>1. General Policy</h2>
             <p>All sales are final. Due to the nature of our digital services and the immediate access to proprietary AI-generated insights, roadmaps, and test series, we do not offer refunds or credits for any purchases, partial or full, under any circumstances.</p>
           </section>
-          
+
           <section>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>2. Subscription Cancellations</h2>
-            <p>Our Pro subscription is billed on a monthly basis. You can cancel your subscription at any time through your account settings to prevent future charges. Upon cancellation, you will retain access to Pro features until the end of your current billing cycle. No prorated refunds will be provided for canceled subscriptions.</p>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>2. Subscription and Service Cancellations</h2>
+            <p>Our "Full Access" subscription is billed on a monthly basis (₹149/mo). You can cancel at any time to prevent future charges. Upon cancellation, you will retain access until the end of your 30-day period. "Basic Pro" (₹99 per resume) purchases provide immediate one-time service and are non-refundable once the analysis is generated. No prorated refunds will be provided.</p>
           </section>
 
           <section>
