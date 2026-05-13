@@ -3,7 +3,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-import Dashboard, { OverviewDashboardView, ResumeUploadView, RoadmapView } from './pages/Dashboard';
+import Dashboard from './pages/Dashboard';
+import { OverviewDashboardView } from './components/dashboard/OverviewDashboardView';
+import { ResumeUploadView } from './components/dashboard/ResumeUploadView';
+import { RoadmapView } from './components/dashboard/RoadmapView';
+import { AssessmentsView } from './components/dashboard/AssessmentsView';
+import { SettingsView } from './components/dashboard/SettingsView';
 import CourseDetails from './pages/CourseDetails';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
@@ -26,8 +31,8 @@ function App() {
           <Route path="overview" element={<OverviewDashboardView />} />
           <Route path="resumes" element={<ResumeUploadView />} />
           <Route path="roadmaps" element={<RoadmapView />} />
-          <Route path="assessments" element={<div className="glass-card" style={{ padding: '40px', background: '#fff', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '16px' }}><p>This section is under construction.</p></div>} />
-          <Route path="settings" element={<div className="glass-card" style={{ padding: '40px', background: '#fff', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '16px' }}><p>This section is under construction.</p></div>} />
+          <Route path="assessments" element={<AssessmentsView />} />
+          <Route path="settings" element={<SettingsView />} />
         </Route>
         <Route path="/course/:roleId/:skill" element={<CourseDetails />} />
         <Route path="/terms" element={<Terms />} />
