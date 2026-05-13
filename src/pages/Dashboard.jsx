@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle, ChevronRight, XCircle, Search, Loader2 } from 'lucide-react';
+import { LayoutDashboard, FileText, Map, Award, Settings, LogOut, UploadCloud, CheckCircle, AlertTriangle, ChevronRight, XCircle, Search, Loader2, Calendar } from 'lucide-react';
 import { useNavigate, useLocation, Outlet, Link, useOutletContext } from 'react-router-dom';
 import logoUrl from '../assets/logo_playtree.png';
 
@@ -591,14 +591,26 @@ export const ResumeUploadView = () => {
               {!isPro && (
                 <div style={{ position: 'absolute', top: '10%', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
                   <div style={{ background: '#fff', padding: '32px', borderRadius: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', textAlign: 'center', maxWidth: '400px', border: '1px solid var(--card-border)' }}>
-                    <div style={{ width: '48px', height: '48px', background: 'rgba(249,115,22,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#ea580c' }}>
-                      <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </div>
                     <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'var(--text-primary)' }}>Unlock Deep Market Insights</h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Get the full executive summary, skill gap analysis, and actionable hiring recommendations.</p>
-                    <button onClick={handleWaitlist} disabled={loadingWaitlist} style={{ width: '100%', padding: '12px', borderRadius: '8px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 4px 6px -1px rgba(234,88,12,0.2)' }}>
-                      {loadingWaitlist ? 'Processing...' : 'Unlock Full Report for ₹99'}
-                    </button>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Choose a plan to get your full executive summary, skill gap analysis, and roadmap.</p>
+                    
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
+                      <button onClick={() => handleWaitlist('basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: '#fff', color: 'var(--text-primary)', fontWeight: 600, border: '1px solid var(--card-border)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                          <span>Basic Plan</span>
+                          <span style={{ color: 'var(--accent-primary)' }}>₹99</span>
+                        </div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 400 }}>1 Detailed Resume Analysis</div>
+                      </button>
+
+                      <button onClick={() => handleWaitlist('premium')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                          <span>Premium Plan</span>
+                          <span>₹299</span>
+                        </div>
+                        <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.8)', fontWeight: 400 }}>Unlimited Analyses + Enhanced Recreated Resume</div>
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
@@ -688,6 +700,7 @@ export const ResumeUploadView = () => {
 export const RoadmapView = () => {
   const [resumes, setResumes] = useState([]);
   const [expandedResume, setExpandedResume] = useState(null);
+  const [selectedSkills, setSelectedSkills] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -709,10 +722,39 @@ export const RoadmapView = () => {
     fetchResumes();
   }, []);
 
+  const toggleSkillSelection = (skill) => {
+    if (selectedSkills.includes(skill)) {
+      setSelectedSkills(selectedSkills.filter(s => s !== skill));
+    } else if (selectedSkills.length < 3) {
+      setSelectedSkills([...selectedSkills, skill]);
+    } else {
+      alert("You can only select up to 3 courses for this weekend's test.");
+    }
+  };
+
+  const getCalendarLink = () => {
+    const today = new Date();
+    // Calculate next Saturday
+    const nextSaturday = new Date(today);
+    nextSaturday.setDate(today.getDate() + (6 - today.getDay() + 7) % 7);
+    nextSaturday.setHours(10, 0, 0); // 10 AM
+
+    const endTime = new Date(nextSaturday);
+    endTime.setHours(12, 0, 0); // 12 PM
+
+    const formatGCalDate = (date) => date.toISOString().replace(/-|:|\.\d\d\d/g, "");
+    
+    const text = encodeURIComponent(`Playtree Weekend Test: ${selectedSkills.join(', ')}`);
+    const dates = `${formatGCalDate(nextSaturday)}/${formatGCalDate(endTime)}`;
+    const details = encodeURIComponent(`Weekend assessment for your selected tracks: ${selectedSkills.join(', ')}. Prepare well!`);
+    
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}&details=${details}&sf=true&output=xml`;
+  };
+
   return (
     <div>
       <h2 style={{ fontSize: '1.5rem', marginBottom: '8px', textTransform: 'capitalize' }}>Your Dream Career Roadmap</h2>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Personalized skill maps based on your resume analyses.</p>
+      <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Select 3 priority skills to prepare for your weekend assessment.</p>
 
       {resumes.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', background: '#fff', textAlign: 'center', borderRadius: '16px' }}>
@@ -736,36 +778,107 @@ export const RoadmapView = () => {
               </div>
 
               {expandedResume === resume._id && (
-                <div style={{ padding: '24px', borderTop: '1px solid var(--card-border)' }}>
-                  {(!resume.skillComparison || resume.skillComparison.length === 0) ? (
-                    <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>No skills mapped for this role yet.</p>
-                  ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
-                      {resume.skillComparison.map((item, idx) => (
-                        <div key={idx} style={{
-                          padding: '16px',
-                          border: `1px solid ${item.present ? '#34d399' : 'var(--card-border)'}`,
-                          borderRadius: '12px',
-                          background: item.present ? 'rgba(16, 185, 129, 0.05)' : '#f8fafc',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '16px'
-                        }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <h4 style={{ fontSize: '1.05rem', fontWeight: 600 }}>{item.skill}</h4>
-                            {item.present && <CheckCircle className="w-4 h-4" style={{ color: '#10b981' }} />}
-                          </div>
-                          <button
-                            onClick={(e) => { e.stopPropagation(); navigate(`/course/${resume._id}/${encodeURIComponent(item.skill)}`); }}
-                            className={item.present ? "btn-secondary" : "btn-primary"}
-                            style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '0.9rem', width: '100%', border: item.present ? '1px solid #10b981' : 'none', color: item.present ? '#047857' : undefined, background: item.present ? '#fff' : undefined, cursor: 'pointer' }}
-                          >
-                            {item.present ? 'Review Skill' : 'Start Learning'}
-                          </button>
-                        </div>
-                      ))}
+                <div style={{ padding: '24px', borderTop: '1px solid var(--card-border)', background: '#fafafa' }}>
+                  
+                  {selectedSkills.length > 0 && (
+                    <div style={{ marginBottom: '32px', padding: '24px', background: 'rgba(59, 130, 246, 0.05)', borderRadius: '16px', border: '1px solid rgba(59, 130, 246, 0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div>
+                        <h4 style={{ color: '#1e40af', marginBottom: '4px' }}>Weekend Assessment Ready!</h4>
+                        <p style={{ fontSize: '0.85rem', color: '#3b82f6' }}>You have selected {selectedSkills.length}/3 courses. Test scheduled for this Saturday.</p>
+                      </div>
+                      <a 
+                        href={getCalendarLink()} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        style={{ padding: '10px 20px', borderRadius: '8px', background: '#fff', color: '#1e40af', border: '1px solid #1e40af', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+                      >
+                        <Calendar className="w-4 h-4" /> Add to Google Calendar
+                      </a>
                     </div>
                   )}
+
+                  {(!resume.skillComparison || resume.skillComparison.length === 0) ? (
+                    <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>No skills mapped for this role yet.</p>
+                  ) : (() => {
+                    const workedOn = resume.skillComparison.filter(s => s.present);
+                    const toBeStudied = resume.skillComparison.filter(s => !s.present);
+                    
+                    return (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', position: 'relative' }}>
+                        {/* Mastered Section */}
+                        {workedOn.length > 0 && (
+                          <div style={{ position: 'relative' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                              <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#10b981', boxShadow: '0 0 0 4px rgba(16, 185, 129, 0.1)' }} />
+                              <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#047857' }}>Mastered Skills</h4>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '12px', paddingLeft: '24px' }}>
+                              {workedOn.map((item, idx) => (
+                                <div key={idx} style={{ padding: '16px', background: '#fff', border: '1px solid #d1fae5', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+                                  <span style={{ fontWeight: 600, color: '#065f46' }}>{item.skill}</span>
+                                  <CheckCircle className="w-5 h-5" style={{ color: '#10b981' }} />
+                                </div>
+                              ))}
+                            </div>
+                            {toBeStudied.length > 0 && (
+                              <div style={{ position: 'absolute', left: '5px', top: '24px', bottom: '-40px', width: '2px', background: 'linear-gradient(to bottom, #10b981, #ef4444)', zIndex: 0 }} />
+                            )}
+                          </div>
+                        )}
+
+                        {/* To Study Section */}
+                        {toBeStudied.length > 0 && (
+                          <div style={{ position: 'relative' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                              <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 0 4px rgba(239, 68, 68, 0.1)' }} />
+                              <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#b91c1c' }}>Learning Path (Select 3 for Weekend Test)</h4>
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingLeft: '24px' }}>
+                              {toBeStudied.map((item, idx) => {
+                                const isSelected = selectedSkills.includes(item.skill);
+                                return (
+                                  <div 
+                                    key={idx} 
+                                    onClick={() => toggleSkillSelection(item.skill)}
+                                    style={{ 
+                                      padding: '20px', 
+                                      background: '#fff', 
+                                      border: `2px solid ${isSelected ? 'var(--accent-primary)' : '#fee2e2'}`, 
+                                      borderRadius: '16px', 
+                                      display: 'flex', 
+                                      justifyContent: 'space-between', 
+                                      alignItems: 'center',
+                                      boxShadow: isSelected ? '0 10px 15px -3px rgba(234, 88, 12, 0.1)' : '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
+                                      cursor: 'pointer',
+                                      transition: 'all 0.2s'
+                                    }}
+                                  >
+                                    <div>
+                                      <div style={{ fontWeight: 700, fontSize: '1.05rem', color: isSelected ? 'var(--accent-primary)' : '#991b1b', marginBottom: '4px' }}>{item.skill}</div>
+                                      <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Highly recommended for {resume.targetRole}</div>
+                                    </div>
+                                    <div style={{ 
+                                      width: '24px', 
+                                      height: '24px', 
+                                      borderRadius: '50%', 
+                                      border: '2px solid var(--accent-primary)',
+                                      background: isSelected ? 'var(--accent-primary)' : 'transparent',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      color: '#fff'
+                                    }}>
+                                      {isSelected && <CheckCircle className="w-4 h-4" />}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
             </div>
@@ -820,7 +933,7 @@ export function Dashboard() {
     navigate('/');
   };
 
-  const handleWaitlist = async () => {
+  const handleWaitlist = async (plan = 'basic') => {
     try {
       setLoadingWaitlist(true);
       const token = localStorage.getItem('token');
@@ -828,7 +941,11 @@ export function Dashboard() {
 
       const orderRes = await fetch(`${API_URL}/api/payment/create-order`, {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: { 
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ amount: plan === 'premium' ? 299 : 99 })
       });
       const order = await orderRes.json();
       if (!orderRes.ok) throw new Error(order.message);
@@ -838,7 +955,7 @@ export function Dashboard() {
         amount: order.amount,
         currency: order.currency,
         name: "Playtree",
-        description: "Premium Waitlist (₹99)",
+        description: plan === 'premium' ? "Premium Plan (Multiple Resumes + Enhanced)" : "Basic Plan (1 Resume Analysis)",
         order_id: order.id,
         handler: async function (response) {
           const verifyRes = await fetch(`${API_URL}/api/payment/verify`, {
@@ -847,7 +964,7 @@ export function Dashboard() {
               'Authorization': `Bearer ${token}`,
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify(response)
+            body: JSON.stringify({ ...response, plan })
           });
           const verifyData = await verifyRes.json();
           if (verifyData.success) {
