@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Map, Calendar, ChevronRight, CheckCircle } from 'lucide-react';
+import ProGate from './ProGate';
 
 export const RoadmapView = () => {
   const [resumes, setResumes] = useState([]);
@@ -129,6 +130,7 @@ export const RoadmapView = () => {
   };
 
   return (
+    <ProGate feature="Roadmaps">
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
         <div>
@@ -246,5 +248,6 @@ export const RoadmapView = () => {
         </div>
       )}
     </div>
+    </ProGate>
   );
 };

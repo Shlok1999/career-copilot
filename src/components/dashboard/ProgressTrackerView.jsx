@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ProGate from './ProGate';
 
 export const ProgressTrackerView = () => {
     const navigate = useNavigate();
@@ -38,6 +39,7 @@ export const ProgressTrackerView = () => {
     );
 
     return (
+        <ProGate feature="Progress Tracker">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
             {/* Header */}
             <div>
@@ -147,5 +149,6 @@ export const ProgressTrackerView = () => {
                 </>
             )}
         </div>
+        </ProGate>
     );
 };

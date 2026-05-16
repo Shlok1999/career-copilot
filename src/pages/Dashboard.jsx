@@ -104,9 +104,9 @@ export function Dashboard() {
   const tabs = [
     { id: 'overview', path: '/dashboard/overview', label: 'Overview', icon: <LayoutDashboard className="w-5 h-5" /> },
     { id: 'resumes', path: '/dashboard/resumes', label: 'My Resumes', icon: <FileText className="w-5 h-5" /> },
-    { id: 'roadmaps', path: '/dashboard/roadmaps', label: 'Roadmaps', icon: <Map className="w-5 h-5" /> },
-    { id: 'assessments', path: '/dashboard/assessments', label: 'Assessments', icon: <Award className="w-5 h-5" /> },
-    { id: 'progress', path: '/dashboard/progress', label: 'Progress Tracker', icon: <BarChart2 className="w-5 h-5" /> },
+    { id: 'roadmaps', path: '/dashboard/roadmaps', label: 'Roadmaps', icon: <Map className="w-5 h-5" />, proOnly: true },
+    { id: 'assessments', path: '/dashboard/assessments', label: 'Assessments', icon: <Award className="w-5 h-5" />, proOnly: true },
+    { id: 'progress', path: '/dashboard/progress', label: 'Progress Tracker', icon: <BarChart2 className="w-5 h-5" />, proOnly: true },
     { id: 'settings', path: '/dashboard/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
   ];
 
@@ -149,6 +149,7 @@ export function Dashboard() {
         tabs={tabs}
         activeTab={activeTab}
         user={user}
+        isPro={user?.isPro}
         loadingWaitlist={loadingWaitlist}
         handleWaitlist={handleWaitlist}
         handleLogout={handleLogout}

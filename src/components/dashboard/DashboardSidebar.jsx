@@ -9,6 +9,7 @@ export const DashboardSidebar = ({
   tabs, 
   activeTab, 
   user, 
+  isPro,
   loadingWaitlist, 
   handleWaitlist, 
   handleLogout 
@@ -34,33 +35,75 @@ export const DashboardSidebar = ({
       </div>
 
       <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-        {tabs.map((tab) => (
-          <Link
-            key={tab.id}
-            to={tab.path}
-            onClick={() => setSidebarOpen(false)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              padding: '12px 16px',
-              borderRadius: '8px',
-              width: '100%',
-              textAlign: 'left',
-              fontSize: '0.95rem',
-              fontWeight: 600,
-              color: activeTab === tab.id ? 'var(--accent-primary)' : 'var(--text-secondary)',
-              background: activeTab === tab.id ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
-              transition: 'all 0.2s ease',
-              border: 'none',
-              cursor: 'pointer',
-              textDecoration: 'none'
-            }}
-          >
-            {tab.icon}
-            {tab.label}
-          </Link>
-        ))}
+        {tabs.map((tab) => {
+          const isLocked = tab.proOnly && !isPro;
+          const isActive = activeTab === tab.id;
+
+          if (isLocked) {
+            return (
+              <div
+                key={tab.id}
+                title="Upgrade to Pro (₹149/month) to unlock"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '12px 16px',
+                  borderRadius: '8px',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  color: '#cbd5e1',
+                  cursor: 'not-allowed',
+                  opacity: 0.55,
+                  position: 'relative',
+                  userSelect: 'none',
+                }}
+              >
+                {tab.icon}
+                {tab.label}
+                <span style={{
+                  marginLeft: 'auto',
+                  fontSize: '0.6rem',
+                  fontWeight: 800,
+                  background: 'linear-gradient(135deg, #f59e0b, #ea580c)',
+                  color: '#fff',
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
+                }}>PRO</span>
+              </div>
+            );
+          }
+
+          return (
+            <Link
+              key={tab.id}
+              to={tab.path}
+              onClick={() => setSidebarOpen(false)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 16px',
+                borderRadius: '8px',
+                width: '100%',
+                textAlign: 'left',
+                fontSize: '0.95rem',
+                fontWeight: 600,
+                color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                background: isActive ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
+                transition: 'all 0.2s ease',
+                border: 'none',
+                cursor: 'pointer',
+                textDecoration: 'none'
+              }}
+            >
+              {tab.icon}
+              {tab.label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div style={{ padding: '0 12px', marginTop: 'auto' }}>

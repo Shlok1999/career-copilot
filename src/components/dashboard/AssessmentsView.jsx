@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, CheckCircle, Map } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ProGate from './ProGate';
 
 export const AssessmentsView = () => {
   const [activeTest, setActiveTest] = useState(null);
@@ -47,6 +48,7 @@ export const AssessmentsView = () => {
   if (loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Loading assessments...</div>;
 
   return (
+    <ProGate feature="Assessments">
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div>
@@ -117,5 +119,6 @@ export const AssessmentsView = () => {
         </div>
       )}
     </div>
+    </ProGate>
   );
 };
