@@ -55,16 +55,16 @@ function Landing() {
       <div className="glow-orb orb-3"></div>
 
       {/* Navbar */}
-      <nav style={{ padding: '24px 0', borderBottom: '1px solid rgba(0,0,0,0.04)', background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 100 }}>
+      <nav style={{ padding: '20px 0', borderBottom: '1px solid var(--card-border)', background: 'var(--bg-color)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(2)', transformOrigin: 'left center' }} />
           </div>
           <div className={`responsive-nav-links ${isMenuOpen ? 'active' : ''}`}>
-            <a href="#features" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Features</a>
-            <a href="#pricing" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px' }}>Pricing</a>
-            <Link to="/login" className="btn-secondary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Log in</Link>
-            <Link to="/signup" className="btn-primary" style={{ padding: '10px 24px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign up</Link>
+            <a href="#features" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px', fontSize: '0.9rem' }}>Features</a>
+            <a href="#pricing" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '24px', fontSize: '0.9rem' }}>Pricing</a>
+            <Link to="/login" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '20px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign in</Link>
+            <Link to="/signup" className="btn-primary" style={{ textDecoration: 'none' }}>Start free</Link>
           </div>
           <button 
             className="responsive-nav-mobile-btn"
@@ -85,21 +85,21 @@ function Landing() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="pill">✨ Your AI Career Operating System</span>
-            <h1 style={{ fontSize: '4rem', marginBottom: '24px', lineHeight: 1.1 }}>
+            <span className="pill">⚡ AI Career Co-Pilot</span>
+            <h1 style={{ fontSize: '4.2rem', marginBottom: '24px', lineHeight: 1.05, fontWeight: 700, letterSpacing: '-0.04em' }}>
               From Confused to <br />
-              <span className="gradient-text">Job Ready</span>
+              <span className="gradient-text">Job Ready.</span>
             </h1>
-            <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '500px' }}>
+            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '480px', lineHeight: 1.65 }}>
               Stop guessing what companies want. Analyze your resume against real market demand, identify skill gaps, and follow AI-generated learning roadmaps.
             </p>
             <div className="hero-buttons" style={{ marginBottom: '32px' }}>
-              <Link to="/login" className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}>
-                Analyze My Resume <ChevronRight className="w-5 h-5" />
+              <Link to="/login" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+                Analyze My Resume <ChevronRight className="w-4 h-4" />
               </Link>
-              <button className="btn-secondary">
-                View Demo
-              </button>
+              <Link to="/login" className="btn-secondary" style={{ textDecoration: 'none' }}>
+                I have an account
+              </Link>
             </div>
 
             {/* Product Hunt Badge */}
@@ -170,11 +170,11 @@ function Landing() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="section" style={{ background: 'linear-gradient(to bottom, #ffffff, var(--bg-color))', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
+      <section id="features" className="section" style={{ background: '#fffcf8', borderTop: '1px solid var(--card-border)', borderBottom: '1px solid var(--card-border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: '3rem', marginBottom: '16px' }}>Core <span className="gradient-text">Capabilities</span></h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>Everything you need to systematically improve your employability.</p>
+            <h2 style={{ fontSize: '2.8rem', marginBottom: '16px' }}>Core <span className="gradient-text">Capabilities</span></h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1rem' }}>Everything you need to systematically improve your employability.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
             {features.map((feature, index) => (
@@ -231,7 +231,7 @@ function Landing() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="section" style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.04)' }}>
+      <section id="pricing" className="section" style={{ background: '#fffcf8', borderTop: '1px solid var(--card-border)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '3rem', marginBottom: '16px' }}>Simple, <span className="gradient-text">Transparent Pricing</span></h2>
@@ -281,8 +281,8 @@ function Landing() {
       {/* CTA Section */}
       <section className="section" style={{ paddingBottom: '120px' }}>
         <div className="container">
-          <div className="glass-card" style={{ padding: '80px 24px', textAlign: 'center', background: 'linear-gradient(135deg, rgba(249,115,22,0.05), rgba(251,146,60,0.1))', position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: '0', left: '0', right: '0', height: '4px', background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary))' }}></div>
+          <div className="glass-card" style={{ padding: '80px 24px', textAlign: 'center', background: 'linear-gradient(135deg, rgba(191,70,36,0.05), rgba(212,81,42,0.08))', position: 'relative', overflow: 'hidden', border: '1px solid var(--card-border)' }}>
+            <div style={{ position: 'absolute', top: '0', left: '0', right: '0', height: '3px', background: 'var(--accent-primary)' }}></div>
             <h2 className="cta-title" style={{ marginBottom: '24px', letterSpacing: '-0.03em' }}>Ready to get hired?</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px auto' }}>
               Join thousands of students and career switchers who use Playtree to land their dream jobs.
@@ -295,7 +295,7 @@ function Landing() {
       </section>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid var(--card-border)', padding: '40px 0', textAlign: 'center', color: 'var(--text-secondary)' }}>
+      <footer style={{ borderTop: '1px solid var(--card-border)', padding: '40px 0', textAlign: 'center', color: 'var(--text-secondary)', background: 'var(--bg-color)' }}>
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
