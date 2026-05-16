@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, CheckCircle, Map } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const AssessmentsView = () => {
   const [activeTest, setActiveTest] = useState(null);
@@ -95,12 +96,21 @@ export const AssessmentsView = () => {
             ))}
           </div>
 
-          <div style={{ marginTop: '32px', padding: '20px', background: 'rgba(59, 130, 246, 0.05)', borderRadius: '12px', border: '1px solid rgba(59, 130, 246, 0.1)', display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+          <div style={{ marginTop: '32px', display: 'flex', gap: '16px' }}>
+            <Link 
+              to={`/dashboard/assessments/take/${activeTest._id}`}
+              style={{ flex: 1, textAlign: 'center', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', textDecoration: 'none', fontWeight: 700, boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}
+            >
+              Start Assessment Now
+            </Link>
+          </div>
+
+          <div style={{ marginTop: '24px', padding: '20px', background: 'rgba(59, 130, 246, 0.05)', borderRadius: '12px', border: '1px solid rgba(59, 130, 246, 0.1)', display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
             <div style={{ color: '#3b82f6', marginTop: '2px' }}><Map className="w-5 h-5" /></div>
             <div>
               <div style={{ fontWeight: 600, color: '#1e40af', marginBottom: '4px' }}>Preparation Track</div>
               <p style={{ fontSize: '0.85rem', color: '#1e3a8a', opacity: 0.8, lineHeight: 1.5 }}>
-                We've synced this with your Google Calendar. Make sure to review the courses in the <strong>Roadmaps</strong> section before your test date.
+                Make sure to review the courses in the <strong>Roadmaps</strong> section before starting your test. Once started, you must enter full-screen mode.
               </p>
             </div>
           </div>

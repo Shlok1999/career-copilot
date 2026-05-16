@@ -9,6 +9,9 @@ import { ResumeUploadView } from './components/dashboard/ResumeUploadView';
 import { RoadmapView } from './components/dashboard/RoadmapView';
 import { AssessmentsView } from './components/dashboard/AssessmentsView';
 import { SettingsView } from './components/dashboard/SettingsView';
+import { ProgressTrackerView } from './components/dashboard/ProgressTrackerView';
+import TestTakingView from './components/dashboard/TestTakingView';
+import TestReviewView from './components/dashboard/TestReviewView';
 import CourseDetails from './pages/CourseDetails';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
@@ -34,8 +37,11 @@ function App() {
           <Route path="resumes" element={<ResumeUploadView />} />
           <Route path="roadmaps" element={<RoadmapView />} />
           <Route path="assessments" element={<AssessmentsView />} />
+          <Route path="progress" element={<ProgressTrackerView />} />
           <Route path="settings" element={<SettingsView />} />
         </Route>
+        <Route path="/dashboard/assessments/take/:id" element={<TestTakingView />} />
+        <Route path="/dashboard/assessments/review/:id" element={<TestReviewView />} />
         <Route path="/course/:roleId/:skill" element={<CourseDetails />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />

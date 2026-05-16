@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, FileText, Map, Award, Settings, XCircle } from 'lucide-react';
+import { LayoutDashboard, FileText, Map, Award, Settings, XCircle, BarChart2 } from 'lucide-react';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { DashboardSidebar } from '../components/dashboard/DashboardSidebar';
 
@@ -106,6 +106,7 @@ export function Dashboard() {
     { id: 'resumes', path: '/dashboard/resumes', label: 'My Resumes', icon: <FileText className="w-5 h-5" /> },
     { id: 'roadmaps', path: '/dashboard/roadmaps', label: 'Roadmaps', icon: <Map className="w-5 h-5" /> },
     { id: 'assessments', path: '/dashboard/assessments', label: 'Assessments', icon: <Award className="w-5 h-5" /> },
+    { id: 'progress', path: '/dashboard/progress', label: 'Progress Tracker', icon: <BarChart2 className="w-5 h-5" /> },
     { id: 'settings', path: '/dashboard/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
   ];
 
