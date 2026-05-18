@@ -73,7 +73,7 @@ function Landing() {
               </>
             )}
           </div>
-          <button 
+          <button
             className="responsive-nav-mobile-btn"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >

@@ -145,7 +145,7 @@ export const InterviewRoomView = () => {
     // Handle initial gate entry and fullscreen request
     const handleStartInterview = async () => {
         try {
-            setStatus('loading');
+            setStatus('loading_start');
             const token = localStorage.getItem('token');
             const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
             const res = await fetch(`${API_URL}/api/interview/start`, {
@@ -188,7 +188,7 @@ export const InterviewRoomView = () => {
         }
 
         stopListening();
-        setStatus('loading');
+        setStatus('loading_turn');
 
         try {
             const token = localStorage.getItem('token');
@@ -305,7 +305,7 @@ export const InterviewRoomView = () => {
     // ─────────────────────────────────────────────────────────────────────────
     // 1. GATE / SECURITY PREVIEW PAGE
     // ─────────────────────────────────────────────────────────────────────────
-    if (status === 'init' || status === 'gate' || status === 'loading') {
+    if (status === 'init' || status === 'gate' || status === 'loading_start') {
         return (
             <div style={styles.fullscreenBg}>
                 <div style={styles.gateCard}>
@@ -335,10 +335,10 @@ export const InterviewRoomView = () => {
 
                     <button 
                         onClick={handleStartInterview} 
-                        disabled={status === 'loading'}
+                        disabled={status === 'loading_start'}
                         style={styles.primaryBtn}
                     >
-                        {status === 'loading' ? (
+                        {status === 'loading_start' ? (
                             <>
                                 <Loader2 className="w-5 h-5 animate-spin" style={{ marginRight: '8px' }} />
                                 Calibrating AI Interviewer...
@@ -486,7 +486,14 @@ export const InterviewRoomView = () => {
 
                     <div style={styles.speechBox}>
                         <div style={styles.speechBoxQuote}>“</div>
-                        <p style={styles.speechBoxText}>{currentQuestion}</p>
+                        {status === 'loading_turn' ? (
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', color: '#bf4624' }}>
+                                <Loader2 className="animate-spin" size={32} />
+                                <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Analyzing and preparing next question...</span>
+                            </div>
+                        ) : (
+                            <p style={styles.speechBoxText}>{currentQuestion}</p>
+                        )}
                     </div>
 
                     <button 
@@ -534,14 +541,15 @@ export const InterviewRoomView = () => {
 
                         <button 
                             onClick={handleNextTurn}
-                            disabled={!transcript.trim()}
+                            disabled={!transcript.trim() || status === 'loading_turn'}
                             style={{
                                 ...styles.submitTurnBtn,
-                                opacity: transcript.trim() ? 1 : 0.6,
-                                cursor: transcript.trim() ? 'pointer' : 'not-allowed'
+                                opacity: transcript.trim() && status !== 'loading_turn' ? 1 : 0.6,
+                                cursor: transcript.trim() && status !== 'loading_turn' ? 'pointer' : 'not-allowed'
                             }}
                         >
-                            <Send size={16} /> Submit Answer
+                            {status === 'loading_turn' ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}
+                            {status === 'loading_turn' ? ' Submitting...' : ' Submit Answer'}
                         </button>
                     </div>
 
