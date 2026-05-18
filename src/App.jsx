@@ -19,7 +19,10 @@ import Refund from './pages/Refund';
 import ForgotPassword from './pages/ForgotPassword';
 import AdminPanel from './pages/AdminPanel';
 import ResetPassword from './pages/ResetPassword';
+import { InterviewRoomView } from './components/dashboard/InterviewRoomView';
+import { InterviewsView } from './components/dashboard/InterviewsView';
 import { Navigate } from 'react-router-dom';
+
 
 function App() {
   return (
@@ -38,10 +41,13 @@ function App() {
           <Route path="roadmaps" element={<RoadmapView />} />
           <Route path="assessments" element={<AssessmentsView />} />
           <Route path="progress" element={<ProgressTrackerView />} />
+          <Route path="interviews" element={<InterviewsView />} />
           <Route path="settings" element={<SettingsView />} />
         </Route>
         <Route path="/dashboard/assessments/take/:id" element={<TestTakingView />} />
         <Route path="/dashboard/assessments/review/:id" element={<TestReviewView />} />
+        <Route path="/dashboard/interview/take" element={<InterviewRoomView />} />
+
         <Route path="/course/:roleId/:skill" element={<CourseDetails />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />

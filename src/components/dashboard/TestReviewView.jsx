@@ -39,7 +39,7 @@ const TestReviewView = () => {
 
     if (!result) return null;
 
-    const passed = result.score >= 70;
+    const passed = result.score >= 50;
     const filtered = result.details.filter(d => {
         if (filter === 'correct') return d.isCorrect;
         if (filter === 'wrong') return !d.isCorrect;
@@ -63,19 +63,30 @@ const TestReviewView = () => {
                     </div>
                 </div>
 
-                {/* Filter Tabs */}
-                <div style={{ display: 'flex', gap: '8px' }}>
-                    {[['all', 'All'], ['correct', '✅ Correct'], ['wrong', '❌ Wrong']].map(([val, label]) => (
+                {/* Filter Tabs & Live Interview Button */}
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                    {passed && (
                         <button
-                            key={val}
-                            onClick={() => setFilter(val)}
-                            style={{ padding: '8px 16px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.85rem', background: filter === val ? '#f97316' : 'rgba(255,255,255,0.05)', color: filter === val ? '#fff' : '#64748b', transition: 'all 0.2s' }}
+                            onClick={() => navigate('/dashboard/interviews')}
+                            style={{ padding: '10px 20px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '0.85rem', background: '#bf4624', color: '#fff', boxShadow: '0 4px 12px rgba(191,70,36,0.3)' }}
                         >
-                            {label}
+                            🎙️ Go to AI Interviews Hub
                         </button>
-                    ))}
+                    )}
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                        {[['all', 'All'], ['correct', '✅ Correct'], ['wrong', '❌ Wrong']].map(([val, label]) => (
+                            <button
+                                key={val}
+                                onClick={() => setFilter(val)}
+                                style={{ padding: '8px 16px', borderRadius: '10px', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.85rem', background: filter === val ? '#f97316' : 'rgba(255,255,255,0.05)', color: filter === val ? '#fff' : '#64748b', transition: 'all 0.2s' }}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
+
 
             {/* Content */}
             <div style={{ maxWidth: '860px', margin: '0 auto', padding: '32px 20px 60px' }}>

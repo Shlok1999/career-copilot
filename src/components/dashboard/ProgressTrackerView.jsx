@@ -90,8 +90,9 @@ export const ProgressTrackerView = () => {
 
                         <div>
                             {tests.map((test, idx) => {
-                                const passed = test.status === 'completed';
+                                const passed = test.score >= 50;
                                 const date = new Date(test.testDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
                                 return (
                                     <div
                                         key={test._id}
@@ -130,17 +131,28 @@ export const ProgressTrackerView = () => {
                                                 <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{test.correctCount}/{test.totalCount}</span>
                                             </div>
                                             <div style={{ height: '6px', background: '#e2e8f0', borderRadius: '99px', overflow: 'hidden' }}>
-                                                <div style={{ height: '100%', width: `${test.score}%`, background: passed ? '#22c55e' : '#ef4444', borderRadius: '99px', transition: 'width 0.6s ease' }} />
+                                                <div style={{ height: '100%', width: `${test.score}%`, background: test.score >= 50 ? '#22c55e' : '#ef4444', borderRadius: '99px', transition: 'width 0.6s ease' }} />
                                             </div>
                                         </div>
 
-                                        {/* View Button */}
-                                        <button
-                                            onClick={() => navigate(`/dashboard/assessments/review/${test._id}`)}
-                                            style={{ background: 'var(--accent-primary)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem', whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(249,115,22,0.2)' }}
-                                        >
-                                            Review →
-                                        </button>
+                                        {/* Actions Group */}
+                                        <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+                                            {test.score >= 50 && (
+                                                <button
+                                                    onClick={() => navigate('/dashboard/interviews')}
+                                                    style={{ background: '#bf4624', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem', whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(191,70,36,0.2)' }}
+                                                >
+                                                    🎙️ AI Interviews
+                                                </button>
+                                            )}
+                                            <button
+                                                onClick={() => navigate(`/dashboard/assessments/review/${test._id}`)}
+                                                style={{ background: 'var(--accent-primary)', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem', whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(249,115,22,0.2)' }}
+                                            >
+                                                Review →
+                                            </button>
+                                        </div>
+
                                     </div>
                                 );
                             })}

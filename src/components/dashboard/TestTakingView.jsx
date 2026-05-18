@@ -175,7 +175,7 @@ const TestTakingView = () => {
 
     // ── RESULTS SCREEN ──────────────────────────────────────────────────
     if (testCompleted) {
-        const passed = testCompleted.score >= 70;
+        const passed = testCompleted.score >= 50;
         return (
             <div style={styles.page}>
                 <div style={{ maxWidth: '520px', width: '100%', padding: '20px' }}>
@@ -204,9 +204,17 @@ const TestTakingView = () => {
                             </div>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                            {passed && (
+                                <button
+                                    onClick={() => navigate('/dashboard/interviews')}
+                                    style={{ ...styles.primaryBtn, width: '100%', justifyContent: 'center', padding: '16px', fontSize: '1rem', background: '#bf4624', color: '#fff', border: 'none', boxShadow: '0 4px 12px rgba(191,70,36,0.3)' }}
+                                >
+                                    🎙️ &nbsp; Unlock AI Live Mock Interviews
+                                </button>
+                            )}
                             <button
                                 onClick={() => navigate(`/dashboard/assessments/review/${id}`)}
-                                style={{ ...styles.primaryBtn, width: '100%', justifyContent: 'center', padding: '16px', fontSize: '1rem' }}
+                                style={{ ...styles.primaryBtn, width: '100%', justifyContent: 'center', padding: '16px', fontSize: '1rem', background: 'rgba(255,255,255,0.1)', color: '#fff', border: 'none' }}
                             >
                                 📋 &nbsp; Check Detailed Answers
                             </button>
@@ -222,6 +230,7 @@ const TestTakingView = () => {
             </div>
         );
     }
+
 
     // ── TEST SCREEN ──────────────────────────────────────────────────────
     const q = questions[currentIdx];
