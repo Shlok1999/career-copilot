@@ -220,7 +220,7 @@ export const InterviewsView = () => {
                         <table style={styles.table}>
                             <thead>
                                 <tr>
-                                    {['Date', 'Type', 'Target Role', 'Violations', 'Score', 'Status'].map(h => (
+                                    {['Date', 'Type', 'Target Role', 'Violations', 'Score', 'Status', 'Action'].map(h => (
                                         <th key={h} style={styles.th}>{h}</th>
                                     ))}
                                 </tr>
@@ -255,11 +255,21 @@ export const InterviewsView = () => {
                                                 {s.status}
                                             </span>
                                         </td>
+                                        <td style={styles.td}>
+                                            {s.status === 'completed' && (
+                                                <button
+                                                    onClick={() => window.open(`/dashboard/interview-result/${s._id}`, '_blank')}
+                                                    style={{ background: 'transparent', border: '1px solid #e0d9cf', borderRadius: '6px', padding: '6px 12px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', color: '#111110', transition: 'all 0.2s' }}
+                                                >
+                                                    View Details
+                                                </button>
+                                            )}
+                                        </td>
                                     </tr>
                                 ))}
                                 {history.length === 0 && (
                                     <tr>
-                                        <td colSpan="6" style={{ padding: '32px', textAlign: 'center', color: '#6b6a67' }}>
+                                        <td colSpan="7" style={{ padding: '32px', textAlign: 'center', color: '#6b6a67' }}>
                                             No past mock interviews conducted yet. Choose an option above to launch your first session.
                                         </td>
                                     </tr>

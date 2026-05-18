@@ -21,6 +21,7 @@ import AdminPanel from './pages/AdminPanel';
 import ResetPassword from './pages/ResetPassword';
 import { InterviewRoomView } from './components/dashboard/InterviewRoomView';
 import { InterviewsView } from './components/dashboard/InterviewsView';
+import InterviewResultView from './components/dashboard/InterviewResultView';
 import { Navigate } from 'react-router-dom';
 
 
@@ -47,6 +48,7 @@ function App() {
         <Route path="/dashboard/assessments/take/:id" element={<TestTakingView />} />
         <Route path="/dashboard/assessments/review/:id" element={<TestReviewView />} />
         <Route path="/dashboard/interview/take" element={<InterviewRoomView />} />
+        <Route path="/dashboard/interview-result/:id" element={<InterviewResultView />} />
 
         <Route path="/course/:roleId/:skill" element={<CourseDetails />} />
         <Route path="/terms" element={<Terms />} />

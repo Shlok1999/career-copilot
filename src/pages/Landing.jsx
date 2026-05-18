@@ -46,6 +46,7 @@ const steps = [
 
 function Landing() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isAuthenticated = !!localStorage.getItem('token');
 
   return (
     <div style={{ position: 'relative', overflow: 'hidden' }}>
@@ -63,8 +64,14 @@ function Landing() {
           <div className={`responsive-nav-links ${isMenuOpen ? 'active' : ''}`}>
             <a href="#features" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px', fontSize: '0.9rem' }}>Features</a>
             <a href="#pricing" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '24px', fontSize: '0.9rem' }}>Pricing</a>
-            <Link to="/login" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '20px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign in</Link>
-            <Link to="/signup" className="btn-primary" style={{ textDecoration: 'none' }}>Start free</Link>
+            {isAuthenticated ? (
+              <Link to="/dashboard" className="btn-primary" style={{ textDecoration: 'none' }}>Dashboard</Link>
+            ) : (
+              <>
+                <Link to="/login" style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '20px', fontSize: '0.9rem', textDecoration: 'none' }}>Sign in</Link>
+                <Link to="/signup" className="btn-primary" style={{ textDecoration: 'none' }}>Start free</Link>
+              </>
+            )}
           </div>
           <button 
             className="responsive-nav-mobile-btn"
@@ -94,12 +101,14 @@ function Landing() {
               Stop guessing what companies want. Analyze your resume against real market demand, identify skill gaps, and follow AI-generated learning roadmaps.
             </p>
             <div className="hero-buttons" style={{ marginBottom: '32px' }}>
-              <Link to="/login" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+              <Link to={isAuthenticated ? "/dashboard" : "/login"} className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
                 Analyze My Resume <ChevronRight className="w-4 h-4" />
               </Link>
-              <Link to="/login" className="btn-secondary" style={{ textDecoration: 'none' }}>
-                I have an account
-              </Link>
+              {!isAuthenticated && (
+                <Link to="/login" className="btn-secondary" style={{ textDecoration: 'none' }}>
+                  I have an account
+                </Link>
+              )}
             </div>
 
             {/* Product Hunt Badge */}
@@ -253,7 +262,7 @@ function Landing() {
                 <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Evidence-based Feedback</li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Missing Keywords Check</li>
               </ul>
-              <Link to="/signup" className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Analyze Resume</Link>
+              <Link to={isAuthenticated ? "/dashboard" : "/signup"} className="btn-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Analyze Resume</Link>
             </div>
 
             {/* Full Access Plan */}
@@ -271,7 +280,7 @@ function Landing() {
                 <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Unlimited MCQ Assessments</li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}><CheckCircle2 className="w-5 h-5" style={{ color: '#10b981' }} /> Scheduled Learning Tracking</li>
               </ul>
-              <Link to="/signup" className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Full Access</Link>
+              <Link to={isAuthenticated ? "/dashboard" : "/signup"} className="btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>Get Full Access</Link>
             </div>
 
           </div>
@@ -287,8 +296,8 @@ function Landing() {
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px auto' }}>
               Join thousands of students and career switchers who use Playtree to land their dream jobs.
             </p>
-            <Link to="/signup" className="btn-primary" style={{ display: 'inline-block', padding: '18px 48px', fontSize: '1.25rem', textDecoration: 'none' }}>
-              Start For Free Today
+            <Link to={isAuthenticated ? "/dashboard" : "/signup"} className="btn-primary" style={{ display: 'inline-block', padding: '18px 48px', fontSize: '1.25rem', textDecoration: 'none' }}>
+              {isAuthenticated ? "Go to Dashboard" : "Start For Free Today"}
             </Link>
           </div>
         </div>
