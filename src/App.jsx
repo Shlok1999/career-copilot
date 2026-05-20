@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Landing from './pages/Landing';
+import PortalGateway from './pages/PortalGateway';
+import BusinessLanding from './pages/BusinessLanding';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
@@ -24,12 +26,19 @@ import { InterviewsView } from './components/dashboard/InterviewsView';
 import InterviewResultView from './components/dashboard/InterviewResultView';
 import { Navigate } from 'react-router-dom';
 
+// B2B Enterprise Portal Views
+import CompanyLogin from './pages/CompanyLogin';
+import CompanyDashboard from './pages/CompanyDashboard';
+import CustomScreeningLanding from './pages/CustomScreeningLanding';
+
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<PortalGateway />} />
+        <Route path="/candidate" element={<Landing />} />
+        <Route path="/business" element={<BusinessLanding />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -54,6 +63,11 @@ function App() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/refunds" element={<Refund />} />
+
+        {/* B2B Enterprise Workspace Routing */}
+        <Route path="/business/login" element={<CompanyLogin />} />
+        <Route path="/business/dashboard" element={<CompanyDashboard />} />
+        <Route path="/screen/:screeningUrlId" element={<CustomScreeningLanding />} />
       </Routes>
     </BrowserRouter>
   );

@@ -24,7 +24,7 @@ const AdminPanel = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [activeTab, setActiveTab] = useState('users');
-    const [data, setData] = useState({ users: [], tests: [], resumes: [] });
+    const [data, setData] = useState({ users: [], tests: [], resumes: [], leads: [] });
     const [costs, setCosts] = useState(null);
     const [loading, setLoading] = useState(false);
     const [expandedRows, setExpandedRows] = useState({});
@@ -62,7 +62,8 @@ const AdminPanel = () => {
                 const result = await res.json();
                 if (res.ok) setCosts(result);
             } else {
-                const res = await fetch(`${API_URL}/api/admin/${tab}`, {
+                const endpoint = tab === 'leads' ? `${API_URL}/api/leads` : `${API_URL}/api/admin/${tab}`;
+                const res = await fetch(endpoint, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const result = await res.json();
@@ -81,6 +82,29 @@ const AdminPanel = () => {
 
     const toggleRow = (id) => {
         setExpandedRows(prev => ({ ...prev, [id]: !prev[id] }));
+    };
+
+    const handleApproveLead = async (id, companyName) => {
+        if (!window.confirm(`Are you sure you want to approve "${companyName}" and send login credentials?`)) {
+            return;
+        }
+        try {
+            const token = localStorage.getItem('adminToken');
+            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+            const res = await fetch(`${API_URL}/api/leads/${id}/approve`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const result = await res.json();
+            if (res.ok) {
+                alert(`Approved! Credentials sent to their work email.`);
+                fetchData('leads');
+            } else {
+                alert(result.message || 'Approval failed');
+            }
+        } catch (err) {
+            alert('Error during approval');
+        }
     };
 
     if (!isAuthenticated) {
@@ -117,6 +141,7 @@ const AdminPanel = () => {
         { id: 'users',  label: 'Users',           icon: <Users className="w-4 h-4" /> },
         { id: 'tests',  label: 'Scheduled Tests',  icon: <Calendar className="w-4 h-4" /> },
         { id: 'resumes',label: 'Resume Data',      icon: <FileText className="w-4 h-4" /> },
+        { id: 'leads',  label: 'Business Leads',   icon: <Shield className="w-4 h-4" /> },
         { id: 'costs',  label: 'AI Costs',         icon: <DollarSign className="w-4 h-4" /> },
     ];
 
@@ -380,6 +405,18 @@ const AdminPanel = () => {
                                         <th style={{ padding: '16px 24px' }}>Actions</th>
                                     </tr>
                                 )}
+                                {activeTab === 'leads' && (
+                                    <tr>
+                                        <th style={{ padding: '16px 24px' }}>Company</th>
+                                        <th style={{ padding: '16px 24px' }}>Work Email</th>
+                                        <th style={{ padding: '16px 24px' }}>Phone</th>
+                                        <th style={{ padding: '16px 24px' }}>Location</th>
+                                        <th style={{ padding: '16px 24px' }}>Goals / Details</th>
+                                        <th style={{ padding: '16px 24px' }}>Received</th>
+                                        <th style={{ padding: '16px 24px' }}>Status</th>
+                                        <th style={{ padding: '16px 24px' }}>Actions</th>
+                                    </tr>
+                                )}
                             </thead>
                             <tbody>
                                 {data[activeTab].map((item, idx) => (
@@ -417,6 +454,34 @@ const AdminPanel = () => {
                                                             style={{ border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--accent-primary)', fontWeight: 600 }}>
                                                             {expandedRows[item._id] ? <><ChevronUp className="w-4 h-4" />Hide Data</> : <><ChevronDown className="w-4 h-4" />View Data</>}
                                                         </button>
+                                                    </td>
+                                                </>
+                                            )}
+                                            {activeTab === 'leads' && (
+                                                <>
+                                                    <td style={{ padding: '16px 24px', fontWeight: 600 }}>{item.companyName}</td>
+                                                    <td style={{ padding: '16px 24px', color: '#64748b' }}>{item.workEmail}</td>
+                                                    <td style={{ padding: '16px 24px', color: '#64748b' }}>{item.phone}</td>
+                                                    <td style={{ padding: '16px 24px', color: '#64748b' }}>{item.location}</td>
+                                                    <td style={{ padding: '16px 24px', color: '#64748b', fontSize: '0.85rem' }}>{item.details || '—'}</td>
+                                                    <td style={{ padding: '16px 24px', color: '#94a3b8' }}>{new Date(item.createdAt).toLocaleString()}</td>
+                                                    <td style={{ padding: '16px 24px' }}>
+                                                        <span style={{ padding: '4px 10px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 700, background: item.status === 'approved' ? '#dcfce7' : '#fef3c7', color: item.status === 'approved' ? '#166534' : '#d97706' }}>
+                                                            {item.status || 'pending'}
+                                                        </span>
+                                                    </td>
+                                                    <td style={{ padding: '16px 24px' }}>
+                                                        {item.status !== 'approved' ? (
+                                                            <button 
+                                                                onClick={() => handleApproveLead(item._id, item.companyName)}
+                                                                className="btn-primary"
+                                                                style={{ padding: '6px 12px', fontSize: '0.8rem', borderRadius: '6px', cursor: 'pointer', border: 'none' }}
+                                                            >
+                                                                Approve
+                                                            </button>
+                                                        ) : (
+                                                            <span style={{ color: '#166534', fontWeight: 700, fontSize: '0.85rem' }}>Access Granted</span>
+                                                        )}
                                                     </td>
                                                 </>
                                             )}
