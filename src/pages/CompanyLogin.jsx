@@ -29,7 +29,7 @@ const CompanyLogin = () => {
                 localStorage.setItem('companyName', data.companyName);
                 localStorage.setItem('companyUsername', data.username);
                 localStorage.setItem('companyEmail', data.workEmail);
-                
+
                 navigate('/business/dashboard');
             } else {
                 setError(data.message || 'Invalid credentials');

@@ -67,7 +67,7 @@ export function Dashboard() {
         key: import.meta.env.VITE_RZP_KEY_ID || 'rzp_live_Sm3WrloDwRzmM8',
         amount: order.amount,
         currency: order.currency,
-        name: "Playtree",
+        name: "SlashCareers",
         description: plan === 'full_access' ? "Full Access Module (1 Month)" : "Basic Plan (1 Resume Analysis)",
         order_id: order.id,
         handler: async function (response) {

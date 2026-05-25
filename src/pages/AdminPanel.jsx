@@ -151,7 +151,7 @@ const AdminPanel = () => {
                 <div style={{ maxWidth: '1400px', margin: '0 auto', height: '72px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <Shield className="w-6 h-6" style={{ color: 'var(--accent-primary)' }} />
-                        <h1 style={{ fontWeight: 800, fontSize: '1.25rem' }}>Playtree Alpha Admin</h1>
+                        <h1 style={{ fontWeight: 800, fontSize: '1.25rem' }}>SlashCareers Alpha Admin</h1>
                     </div>
                     <button onClick={() => setIsAuthenticated(false)}
                         style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#ef4444', fontWeight: 600, border: 'none', background: 'none', cursor: 'pointer' }}>

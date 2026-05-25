@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Briefcase, UserCheck } from 'lucide-react';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 export const PortalGateway = () => {
     const navigate = useNavigate();
@@ -16,7 +16,7 @@ export const PortalGateway = () => {
 
             {/* Typography Header */}
             <div style={styles.header}>
-                <h1 style={styles.title}>Playtree</h1>
+                <h1 style={styles.title}>SlashCareers</h1>
                 <p style={styles.subtitle}>Supercharge recruitment or fast-track your career. Select your path.</p>
             </div>
 
@@ -56,7 +56,7 @@ export const PortalGateway = () => {
             </div>
             
             <div style={styles.footer}>
-                © {new Date().getFullYear()} Playtree. All rights reserved.
+                © {new Date().getFullYear()} SlashCareers. All rights reserved.
             </div>
         </div>
     );

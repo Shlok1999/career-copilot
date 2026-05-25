@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogOut, CheckCircle } from 'lucide-react';
-import logoUrl from '../../assets/logo_playtree.png';
+import logoUrl from '../../assets/slashcareers.png';
 
 export const DashboardSidebar = ({ 
   sidebarOpen, 

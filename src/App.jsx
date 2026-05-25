@@ -68,6 +68,7 @@ function App() {
         <Route path="/business/login" element={<CompanyLogin />} />
         <Route path="/business/dashboard" element={<CompanyDashboard />} />
         <Route path="/screen/:screeningUrlId" element={<CustomScreeningLanding />} />
+        <Route path="/careers/:screeningUrlId" element={<CustomScreeningLanding />} />
       </Routes>
     </BrowserRouter>
   );

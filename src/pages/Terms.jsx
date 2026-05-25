@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 function Terms() {
   return (
@@ -15,12 +15,12 @@ function Terms() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', color: 'var(--text-primary)', lineHeight: 1.8 }}>
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>1. Acceptance of Terms</h2>
-            <p>By accessing and using Playtree ("the Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Service.</p>
+            <p>By accessing and using SlashCareers ("the Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Service.</p>
           </section>
 
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>2. Description of Service</h2>
-            <p>Playtree provides an AI-powered career operating system, including resume analysis, skill gap detection, learning roadmaps, and MCQ assessments. We do not guarantee job placement or employment outcomes.</p>
+            <p>SlashCareers provides an AI-powered career operating system, including resume analysis, skill gap detection, learning roadmaps, and MCQ assessments. We do not guarantee job placement or employment outcomes.</p>
           </section>
 
           <section>
@@ -35,7 +35,7 @@ function Terms() {
 
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>5. Limitation of Liability</h2>
-            <p>Playtree and its creators are not liable for any damages or losses related to your use of the Service. The AI-generated content is provided for informational purposes only.</p>
+            <p>SlashCareers and its creators are not liable for any damages or losses related to your use of the Service. The AI-generated content is provided for informational purposes only.</p>
           </section>
         </div>
       </div>

@@ -122,7 +122,7 @@ export const RoadmapView = () => {
 
     const formatGCalDate = (d) => d.toISOString().replace(/-|:|\.\d\d\d/g, "");
 
-    const text = encodeURIComponent(`Playtree Skills Test: ${selectedSkills.join(', ')}`);
+    const text = encodeURIComponent(`SlashCareers Skills Test: ${selectedSkills.join(', ')}`);
     const dates = `${formatGCalDate(date)}/${formatGCalDate(endTime)}`;
     const details = encodeURIComponent(`Scheduled assessment for: ${selectedSkills.join(', ')}`);
 

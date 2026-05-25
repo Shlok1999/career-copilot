@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ArrowLeft, Loader2 } from 'lucide-react';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState('');

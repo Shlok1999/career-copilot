@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 function Signup() {
   const navigate = useNavigate();
@@ -49,7 +49,7 @@ function Signup() {
             <img src={logoUrl} alt="Playtree Logo" style={{ height: '80px', width: 'auto', transform: 'scale(3.5)' }} />
           </div>
           <h1 style={{ fontSize: '2rem', marginBottom: '8px' }}>Create an account</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Start your journey with Playtree</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Start your journey with SlashCareers</p>
         </div>
 
         {error && (

@@ -481,7 +481,7 @@ export const InterviewRoomView = () => {
                         <div style={{ ...styles.avatarRing, animation: isListening ? 'pulse 2s infinite' : 'none' }} />
                         <span style={{ fontSize: '2.5rem' }}>🤖</span>
                     </div>
-                    <div style={styles.avatarName}>Playtree AI Interviewer</div>
+                    <div style={styles.avatarName}>SlashCareers AI Interviewer</div>
                     <div style={styles.avatarRole}>Technical Assessor</div>
 
                     <div style={styles.speechBox}>

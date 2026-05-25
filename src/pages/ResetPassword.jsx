@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Lock, Loader2, CheckCircle2 } from 'lucide-react';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 const ResetPassword = () => {
     const { token } = useParams();

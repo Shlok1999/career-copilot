@@ -48,7 +48,7 @@ const ProGate = ({ children, feature = 'this feature' }) => {
                 </h2>
                 <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '28px' }}>
                     <strong style={{ color: '#0f172a' }}>{feature}</strong> is part of the{' '}
-                    <span style={{ color: '#ea580c', fontWeight: 700 }}>Playtree Pro Plan</span>.
+                    <span style={{ color: '#ea580c', fontWeight: 700 }}>SlashCareers Pro Plan</span>.
                     Upgrade to unlock Roadmaps, MCQ Assessments, Progress Tracking, and more.
                 </p>
 

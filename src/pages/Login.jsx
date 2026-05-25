@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 function Login() {
   const navigate = useNavigate();
@@ -74,7 +74,7 @@ function Login() {
             <img src={logoUrl} alt="Playtree Logo" style={{ height: '80px', width: 'auto', transform: 'scale(3.5)' }} />
           </div>
           <h1 style={{ fontSize: '2rem', marginBottom: '8px' }}>Welcome back</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Log in to your Playtree account</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Log in to your SlashCareers account</p>
         </div>
 
         {error && (

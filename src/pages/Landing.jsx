@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FileText, TrendingUp, Target, RefreshCw, Map, Award, ChevronRight, Zap, CheckCircle2 } from 'lucide-react';
-import logoUrl from '../assets/logo_playtree.png';
+import logoUrl from '../assets/slashcareers.png';
 
 const features = [
   {
@@ -114,7 +114,7 @@ function Landing() {
             {/* Product Hunt Badge */}
             <div style={{ marginTop: '24px' }}>
               <a href="https://www.producthunt.com/products/playtree-from-confused-to-hired?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-playtree-from-confused-to-hired" target="_blank" rel="noopener noreferrer">
-                <img alt="Playtree — From Confused to Hired - Prepare for your career with AI-powered job readiness tools | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1140190&amp;theme=light&amp;t=1778087619844" />
+                <img alt="SlashCareers — From Confused to Hired - Prepare for your career with AI-powered job readiness tools | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1140190&amp;theme=light&amp;t=1778087619844" />
               </a>
             </div>
           </motion.div>
@@ -294,7 +294,7 @@ function Landing() {
             <div style={{ position: 'absolute', top: '0', left: '0', right: '0', height: '3px', background: 'var(--accent-primary)' }}></div>
             <h2 className="cta-title" style={{ marginBottom: '24px', letterSpacing: '-0.03em' }}>Ready to get hired?</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px auto' }}>
-              Join thousands of students and career switchers who use Playtree to land their dream jobs.
+              Join thousands of students and career switchers who use SlashCareers to land their dream jobs.
             </p>
             <Link to={isAuthenticated ? "/dashboard" : "/signup"} className="btn-primary" style={{ display: 'inline-block', padding: '18px 48px', fontSize: '1.25rem', textDecoration: 'none' }}>
               {isAuthenticated ? "Go to Dashboard" : "Start For Free Today"}
@@ -317,7 +317,7 @@ function Landing() {
               <Link to="/refunds" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Refund Policy</Link>
             </div>
 
-            <p style={{ fontSize: '0.9rem' }}>© 2026 Playtree. Built with 🚀 by Shlok Ranjan.</p>
+            <p style={{ fontSize: '0.9rem' }}>© 2026 SlashCareers. Built with 🚀 by Shlok Ranjan.</p>
           </div>
         </div>
       </footer>
