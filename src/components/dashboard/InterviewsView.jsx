@@ -48,6 +48,12 @@ export const InterviewsView = () => {
 
     // Calculate cooldown for a given type ('skill', 'role', 'personal')
     const getCooldownState = (type) => {
+        // Bypass cooldown on frontend during development/local testing
+        const isDev = import.meta.env.DEV || window.location.hostname === 'localhost';
+        if (isDev) {
+            return { isLocked: false, remainingHours: 0 };
+        }
+
         const completedSessions = history.filter(s => s.interviewType === type && s.status === 'completed');
         if (completedSessions.length === 0) {
             return { isLocked: false, remainingHours: 0 };

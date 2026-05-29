@@ -30,6 +30,7 @@ import { Navigate } from 'react-router-dom';
 import CompanyLogin from './pages/CompanyLogin';
 import CompanyDashboard from './pages/CompanyDashboard';
 import CustomScreeningLanding from './pages/CustomScreeningLanding';
+import FinalRoundLobby from './pages/FinalRoundLobby';
 
 
 function App() {
@@ -69,6 +70,7 @@ function App() {
         <Route path="/business/dashboard" element={<CompanyDashboard />} />
         <Route path="/screen/:screeningUrlId" element={<CustomScreeningLanding />} />
         <Route path="/careers/:screeningUrlId" element={<CustomScreeningLanding />} />
+        <Route path="/careers/final-round" element={<FinalRoundLobby />} />
       </Routes>
     </BrowserRouter>
   );

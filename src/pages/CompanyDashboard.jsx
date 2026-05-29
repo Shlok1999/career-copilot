@@ -139,10 +139,45 @@ const CompanyDashboard = () => {
         navigate('/business/login');
     };
 
+    const handleCallToFinalRound = async (recordId) => {
+        if (!window.confirm("Are you sure you want to select this candidate for the Final Live Interview Round? They will receive a congratulatory email notifying them to expect a call from your team.")) {
+            return;
+        }
+        try {
+            const res = await fetch(`${API_URL}/api/companies/candidates/call-final`, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ recordId })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                alert("Candidate selected for the final round! A notification email has been dispatched to them.");
+                fetchCandidates(); // Refresh candidate list to reflect status changes in UI
+            } else {
+                alert(data.message || "Failed to invite candidate.");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Network error inviting candidate.");
+        }
+    };
+
+    // Filter candidates to show all candidates who passed the initial resume screening
+    const activeCandidates = useMemo(() => {
+        return candidates.filter(c => {
+            // Must have passed the initial resume screening
+            const passedResume = c.isShortlisted === true || (c.atsScore !== null && c.atsScore > 70);
+            return passedResume;
+        });
+    }, [candidates]);
+
     // Filter by job title
     const filteredCandidates = selectedJobFilter === 'all'
-        ? candidates
-        : candidates.filter(c => c.jobTitle === selectedJobFilter || c.job?.title === selectedJobFilter);
+        ? activeCandidates
+        : activeCandidates.filter(c => c.jobTitle === selectedJobFilter || c.job?.title === selectedJobFilter);
 
     // Sort candidates (optimised)
     const sortedCandidates = useMemo(() => {
@@ -159,8 +194,8 @@ const CompanyDashboard = () => {
                     return c.analysisData?.experienceScore;
                 case 'projects':
                     return c.analysisData?.projectScore;
-                case 'confidence':
-                    return c.analysisData?.confidenceScore;
+                case 'interview':
+                    return c.interviewScore || 0;
                 case 'status':
                     return c.isShortlisted ? 1 : 0;
                 default:
@@ -262,7 +297,7 @@ const CompanyDashboard = () => {
                 </div>
             </header>
 
-            <div className="dashboard-container" style={{ flex: 1, display: 'flex', maxWidth: '1440px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+            <div className="dashboard-container" style={{ flex: 1, display: 'flex', width: '100%', boxSizing: 'border-box' }}>
 
                 {/* Sidebar */}
                 <div className="sidebar" style={{ flexShrink: 0, display: 'flex', gap: '8px' }}>
@@ -371,13 +406,13 @@ const CompanyDashboard = () => {
                                 <table style={{ width: '100%', minWidth: '1100px', borderCollapse: 'collapse', textAlign: 'left' }}>
                                     <thead style={{ background: '#fdfcfb', borderBottom: '2px solid #e0d9cf' }}>
                                         <tr>
-                                            {['Candidate', 'Applied Role', 'Overall', 'Skill', 'Experience', 'Projects', 'Confidence', 'Status', 'Actions'].map(h => {
+                                            {['Candidate', 'Applied Role', 'Resume Match', 'Skill', 'Experience', 'Projects', 'AI Interview', 'Status', 'Actions'].map(h => {
                                                 const sortKeyMap = {
-                                                    'Overall': 'overall',
+                                                    'Resume Match': 'overall',
                                                     'Skill': 'skill',
                                                     'Experience': 'experience',
                                                     'Projects': 'projects',
-                                                    'Confidence': 'confidence',
+                                                    'AI Interview': 'interview',
                                                     'Status': 'status'
                                                 };
                                                 const sortKey = sortKeyMap[h];
@@ -441,24 +476,74 @@ const CompanyDashboard = () => {
                                                         <td style={{ padding: '12px 12px' }}><ScoreBadge score={a.experienceScore} /></td>
                                                         {/* Project Score */}
                                                         <td style={{ padding: '12px 12px' }}><ScoreBadge score={a.projectScore} /></td>
-                                                        {/* Confidence */}
-                                                        <td style={{ padding: '12px 12px' }}><ScoreBadge score={a.confidenceScore} /></td>
+                                                        {/* AI Interview */}
+                                                        <td style={{ padding: '12px 12px' }}>
+                                                            {c.interviewStatus === 'completed' ? (
+                                                                <ScoreBadge score={c.interviewScore} />
+                                                            ) : c.interviewStatus === 'ongoing' ? (
+                                                                <span style={{ color: '#2563eb', background: '#dbeafe', padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>Ongoing...</span>
+                                                            ) : (
+                                                                <span style={{ color: '#9c9b98', fontWeight: 600, fontSize: '0.88rem' }}>—</span>
+                                                            )}
+                                                        </td>
                                                         {/* Status badge */}
                                                         <td style={{ padding: '12px 12px' }}>
-                                                            <span style={{
-                                                                padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
-                                                                background: shortlisted ? '#dcfce7' : '#f1f5f9',
-                                                                color: shortlisted ? '#15803d' : '#64748b'
-                                                            }}>
-                                                                {shortlisted ? '✓ Shortlisted' : 'Screened'}
-                                                            </span>
+                                                            {c.interviewStatus === 'completed' ? (
+                                                                c.interviewScore > 50 ? (
+                                                                    <span style={{
+                                                                        padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                                                        background: '#dcfce7',
+                                                                        color: '#15803d'
+                                                                    }}>
+                                                                        🎉 Selected
+                                                                    </span>
+                                                                ) : c.interviewScore >= 40 && c.interviewScore <= 50 ? (
+                                                                    <span style={{
+                                                                        padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                                                        background: '#fef3c7',
+                                                                        color: '#d97706'
+                                                                    }}>
+                                                                        ⏳ Waitlisted
+                                                                    </span>
+                                                                ) : (
+                                                                    <span style={{
+                                                                        padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                                                        background: '#fee2e2',
+                                                                        color: '#dc2626'
+                                                                    }}>
+                                                                        ✕ Not Selected
+                                                                    </span>
+                                                                )
+                                                            ) : c.interviewStatus === 'ongoing' ? (
+                                                                <span style={{
+                                                                    padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                                                    background: '#dbeafe',
+                                                                    color: '#2563eb'
+                                                                }}>
+                                                                    🎙️ Ongoing
+                                                                </span>
+                                                            ) : (
+                                                                <span style={{
+                                                                    padding: '4px 9px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap',
+                                                                    background: '#dcfce7',
+                                                                    color: '#15803d'
+                                                                }}>
+                                                                    ✓ Shortlisted
+                                                                </span>
+                                                            )}
                                                         </td>
                                                         {/* Actions */}
                                                         <td style={{ padding: '12px 12px' }}>
-                                                            <button onClick={() => setExpandedId(isExp ? null : c._id)}
-                                                                style={{ border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#bf4624', fontWeight: 700, fontSize: '0.78rem', padding: '6px 10px', borderRadius: '8px', background: isExp ? 'rgba(191,70,36,0.08)' : '#faf8f5', whiteSpace: 'nowrap', transition: 'background 0.2s' }}>
-                                                                {isExp ? <><ChevronUp size={13} /> Close</> : <><ChevronDown size={13} /> Details</>}
-                                                            </button>
+                                                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                                                <button onClick={() => setExpandedId(isExp ? null : c._id)}
+                                                                    style={{ border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#bf4624', fontWeight: 700, fontSize: '0.78rem', padding: '6px 10px', borderRadius: '8px', background: isExp ? 'rgba(191,70,36,0.08)' : '#faf8f5', whiteSpace: 'nowrap', transition: 'background 0.2s' }}>
+                                                                    {isExp ? <><ChevronUp size={13} /> Close</> : <><ChevronDown size={13} /> Details</>}
+                                                                </button>
+                                                                <button onClick={() => handleCallToFinalRound(c._id)}
+                                                                    style={{ border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: '#fff', fontWeight: 700, fontSize: '0.78rem', padding: '6px 12px', borderRadius: '8px', background: c.status === 'shortlisted' ? '#16a34a' : '#8b5cf6', whiteSpace: 'nowrap', transition: 'background 0.2s', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
+                                                                    🎉 {c.status === 'shortlisted' ? 'Email Sent' : 'Notify: Live Round'}
+                                                                </button>
+                                                            </div>
                                                         </td>
                                                     </tr>
 
@@ -472,11 +557,11 @@ const CompanyDashboard = () => {
                                                                         {/* Score Breakdown */}
                                                                         <div>
                                                                             <h4 style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', color: '#6b6a67', marginBottom: '16px', letterSpacing: '0.06em' }}>Score Breakdown</h4>
-                                                                            <ScoreBar label="Overall ATS Match" value={c.atsScore} color={c.atsScore >= 75 ? '#16a34a' : c.atsScore >= 50 ? '#d97706' : '#dc2626'} />
+                                                                            <ScoreBar label="Resume Match Score" value={c.atsScore} color={c.atsScore >= 75 ? '#16a34a' : c.atsScore >= 50 ? '#d97706' : '#dc2626'} />
                                                                             <ScoreBar label="Skill Score" value={a.skillScore} color="#3b82f6" />
                                                                             <ScoreBar label="Experience Score" value={a.experienceScore} color="#8b5cf6" />
                                                                             <ScoreBar label="Project Score" value={a.projectScore} color="#f59e0b" />
-                                                                            <ScoreBar label="Confidence Score" value={a.confidenceScore} color="#06b6d4" />
+                                                                            <ScoreBar label="AI Voice Interview" value={c.interviewStatus === 'completed' ? c.interviewScore : null} color="#06b6d4" />
                                                                         </div>
 
                                                                         {/* AI Summary + Strengths/Gaps */}
@@ -522,8 +607,65 @@ const CompanyDashboard = () => {
                                                                                 {!a.skillComparison?.length && <span style={{ fontSize: '0.85rem', color: '#9c9b98' }}>No skill comparison available.</span>}
                                                                             </div>
                                                                         </div>
-
                                                                     </div>
+
+                                                                    {c.interviewStatus === 'completed' && c.interviewFeedback && (
+                                                                        <div style={{ marginTop: '28px', borderTop: '1.5px dashed #e0d9cf', paddingTop: '28px', width: '100%' }}>
+                                                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                                                                                <h4 style={{ fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', color: '#bf4624', margin: 0, letterSpacing: '0.06em', fontFamily: "'Space Grotesk', sans-serif" }}>
+                                                                                    🎙️ Live AI Voice Screening Interview Report
+                                                                                </h4>
+                                                                                <button onClick={() => handleCallToFinalRound(c._id)}
+                                                                                    style={{ border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontWeight: 800, fontSize: '0.82rem', padding: '10px 18px', borderRadius: '10px', background: c.status === 'shortlisted' ? '#16a34a' : '#8b5cf6', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', transition: 'background 0.2s' }}>
+                                                                                    🎉 {c.status === 'shortlisted' ? 'Re-send Notification' : 'Notify: Selected for Live Round'}
+                                                                                </button>
+                                                                            </div>
+                                                                            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '28px' }} className="drawer-grid">
+                                                                                {/* Interview Q&A Transcript */}
+                                                                                <div style={{ background: '#fff', border: '1px solid #e0d9cf', borderRadius: '16px', padding: '24px', maxHeight: '420px', overflowY: 'auto' }}>
+                                                                                    <h5 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a4947', marginBottom: '16px' }}>Q&A Transcript Breakdown</h5>
+                                                                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                                                                        {c.interviewFeedback.questionBreakdown?.map((q, i) => (
+                                                                                            <div key={i} style={{ background: '#faf8f5', border: '1px solid #e0d9cf', borderRadius: '12px', padding: '16px' }}>
+                                                                                                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(0,0,0,0.04)', paddingBottom: '6px', marginBottom: '8px', fontSize: '0.75rem', fontWeight: 700 }}>
+                                                                                                    <span style={{ color: '#bf4624' }}>Question {i + 1}</span>
+                                                                                                    <span style={{ color: q.score >= 80 ? '#16a34a' : q.score >= 50 ? '#d97706' : '#dc2626' }}>Grade: {q.score}%</span>
+                                                                                                </div>
+                                                                                                <div style={{ fontSize: '0.83rem', color: '#1e1e10', lineHeight: 1.5, marginBottom: '6px' }}><strong>Interviewer:</strong> "{q.question}"</div>
+                                                                                                <div style={{ fontSize: '0.83rem', color: '#6b6a67', lineHeight: 1.5, background: '#fff', padding: '8px 12px', borderRadius: '6px', border: '1px solid #e0d9cf', fontStyle: 'italic', marginBottom: '8px' }}><strong>Candidate:</strong> "{q.answer}"</div>
+                                                                                                <div style={{ fontSize: '0.83rem', color: '#bf4624', lineHeight: 1.45 }}>💡 {q.feedback}</div>
+                                                                                            </div>
+                                                                                        ))}
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                {/* Interview Summary & Strengths */}
+                                                                                <div style={{ background: '#fff', border: '1px solid #e0d9cf', borderRadius: '16px', padding: '24px' }}>
+                                                                                    <h5 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a4947', marginBottom: '10px' }}>Interviewer Summary</h5>
+                                                                                    <p style={{ fontSize: '0.86rem', color: '#6b6a67', lineHeight: 1.6, marginBottom: '20px' }}>
+                                                                                        {c.interviewFeedback.summary}
+                                                                                    </p>
+                                                                                    {c.interviewFeedback.strengths?.length > 0 && (
+                                                                                        <div style={{ marginBottom: '16px' }}>
+                                                                                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#16a34a', textTransform: 'uppercase', letterSpacing: '0.04em' }}>✨ Strengths</span>
+                                                                                            <ul style={{ margin: '6px 0 0 0', paddingLeft: '16px', fontSize: '0.83rem', color: '#166534', lineHeight: 1.55 }}>
+                                                                                                {c.interviewFeedback.strengths.map((s, i) => <li key={i} style={{ marginBottom: '4px' }}>{s}</li>)}
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    )}
+                                                                                    {c.interviewFeedback.weaknesses?.length > 0 && (
+                                                                                        <div>
+                                                                                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#dc2626', textTransform: 'uppercase', letterSpacing: '0.04em' }}>📈 Areas for Improvement</span>
+                                                                                            <ul style={{ margin: '6px 0 0 0', paddingLeft: '16px', fontSize: '0.83rem', color: '#991b1b', lineHeight: 1.55 }}>
+                                                                                                {c.interviewFeedback.weaknesses.map((w, i) => <li key={i} style={{ marginBottom: '4px' }}>{w}</li>)}
+                                                                                            </ul>
+                                                                                        </div>
+                                                                                    )}
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    )}
+
                                                                 </div>
                                                             </td>
                                                         </tr>
