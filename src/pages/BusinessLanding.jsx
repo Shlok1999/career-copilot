@@ -227,7 +227,7 @@ export const BusinessLanding = () => {
 
                     <div style={styles.videoContainer}>
                         <iframe
-                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                            src="https://www.youtube.com/embed/nqf5uaCsKoA?si=wSkCpqd6Xj4Jl65T"
                             title="SlashCareers B2B Screening Demo Video"
                             style={styles.iframe}
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
