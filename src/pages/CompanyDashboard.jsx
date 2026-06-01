@@ -306,7 +306,7 @@ const CompanyDashboard = () => {
                 </div>
 
                 {/* Content */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '28px' }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '28px', minWidth: 0 }}>
 
                     {/* ── JOB DESCRIPTIONS TAB ── */}
                     {activeTab === 'jds' && (
@@ -641,6 +641,30 @@ const CompanyDashboard = () => {
 
                                                                                 {/* Interview Summary & Strengths */}
                                                                                 <div style={{ background: '#fff', border: '1px solid #e0d9cf', borderRadius: '16px', padding: '24px' }}>
+                                                                                    {/* Behavioral Report (New) */}
+                                                                                    {c.behavioralReport && (
+                                                                                        <div style={{ marginBottom: '24px', background: '#fef2f2', border: '1px solid #fca5a5', padding: '16px', borderRadius: '12px' }}>
+                                                                                            <h5 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#991b1b', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                                                                🛡️ Behavioral & Proctoring Report
+                                                                                            </h5>
+                                                                                            <p style={{ fontSize: '0.86rem', color: '#7f1d1d', lineHeight: 1.5, margin: 0 }}>
+                                                                                                {c.behavioralReport}
+                                                                                            </p>
+                                                                                            {c.proctoringViolationLog && c.proctoringViolationLog.length > 0 && (
+                                                                                                <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #fecaca' }}>
+                                                                                                    <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#991b1b', marginBottom: '6px' }}>RAW EVENTS LOGGED:</div>
+                                                                                                    <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '0.78rem', color: '#7f1d1d', lineHeight: 1.4 }}>
+                                                                                                        {c.proctoringViolationLog.map((log, li) => (
+                                                                                                            <li key={li}>
+                                                                                                                {log.violationType} ({new Date(log.timestamp).toLocaleTimeString()})
+                                                                                                            </li>
+                                                                                                        ))}
+                                                                                                    </ul>
+                                                                                                </div>
+                                                                                            )}
+                                                                                        </div>
+                                                                                    )}
+
                                                                                     <h5 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4a4947', marginBottom: '10px' }}>Interviewer Summary</h5>
                                                                                     <p style={{ fontSize: '0.86rem', color: '#6b6a67', lineHeight: 1.6, marginBottom: '20px' }}>
                                                                                         {c.interviewFeedback.summary}

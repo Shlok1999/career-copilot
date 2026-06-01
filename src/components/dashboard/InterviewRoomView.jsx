@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
-import { Mic, MicOff, AlertCircle, Shield, Volume2, VolumeX, Send, Loader2 } from 'lucide-react';
+import { Mic, MicOff, AlertCircle, Shield, Volume2, VolumeX, Send, Loader2, Camera, Eye, Smartphone, Users, Volume1 } from 'lucide-react';
+import useProctoring from '../../hooks/useProctoring';
 
 export const InterviewRoomView = () => {
     const { id } = useParams();
@@ -20,9 +21,87 @@ export const InterviewRoomView = () => {
     const [isFullScreen, setIsFullScreen] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
     const [feedbackData, setFeedbackData] = useState(null);
+    const [proctorReady, setProctorReady] = useState(false);
 
     const recognitionRef = useRef(null);
     const timerIntervalRef = useRef(null);
+
+    // ─── Proctoring Hook ───────────────────────────────────────────────
+    const handleProctorViolation = useCallback(async (violation) => {
+        setViolations(prev => {
+            const next = prev + 1;
+            if (next >= 3) {
+                alert('❌ 3 proctoring violations detected. Auto-submitting interview session for evaluation.');
+                handleConclude();
+            } else {
+                const labels = {
+                    phone_detected: '📱 Mobile phone detected in camera',
+                    multiple_persons: '👥 Multiple persons detected',
+                    audio_anomaly: '🔊 External audio/voice detected'
+                };
+                alert(`⚠️ Warning: ${labels[violation.type] || 'Proctoring violation'} (${next}/3). Please ensure you are alone with no devices.`);
+            }
+            return next;
+        });
+
+        // Report to backend
+        if (sessionId) {
+            try {
+                const token = localStorage.getItem('token');
+                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+                await fetch(`${API_URL}/api/interview/violation`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sessionId,
+                        violationType: violation.type,
+                        confidence: violation.confidence
+                    })
+                });
+            } catch (err) {
+                console.error('Failed to log proctoring violation:', err);
+            }
+        }
+    }, [sessionId]);
+
+    const {
+        videoRef: proctorVideoRef,
+        cameraStream,
+        isModelLoading: proctorModelsLoading,
+        modelError: proctorModelError,
+        cameraReady,
+        latestAlert: proctorAlert,
+        initCamera,
+        loadModels,
+        startProctoring,
+        stopProctoring,
+        stopCamera
+    } = useProctoring({ onViolation: handleProctorViolation });
+
+    // Video ref callback to attach stream dynamically
+    const handleVideoRef = useCallback((node) => {
+        if (node && cameraStream && node.srcObject !== cameraStream) {
+            node.srcObject = cameraStream;
+        }
+        proctorVideoRef.current = node;
+    }, [cameraStream, proctorVideoRef]);
+
+    // Initialize camera + models on mount
+    useEffect(() => {
+        let cancelled = false;
+        const init = async () => {
+            const camOk = await initCamera();
+            const modelsOk = await loadModels();
+            if (!cancelled && camOk && modelsOk) {
+                setProctorReady(true);
+            }
+        };
+        init();
+        return () => { cancelled = true; };
+    }, [initCamera, loadModels]);
 
     // TTS voice synthesis function
     const speakText = useCallback((text) => {
@@ -84,6 +163,9 @@ export const InterviewRoomView = () => {
     useEffect(() => {
         if (status !== 'ongoing') return;
 
+        // Start proctoring detection loops when interview goes live
+        startProctoring();
+
         const onFSChange = () => setIsFullScreen(!!document.fullscreenElement);
         document.addEventListener('fullscreenchange', onFSChange);
 
@@ -92,7 +174,7 @@ export const InterviewRoomView = () => {
                 setViolations(prev => {
                     const next = prev + 1;
                     if (next >= 3) {
-                        alert('❌ 3 tab switches detected. Auto-submitting interview session for evaluation.');
+                        alert('❌ 3 violations detected. Auto-submitting interview session for evaluation.');
                         handleConclude();
                     } else {
                         alert(`⚠️ Warning: Tab switching detected (${next}/3). Please remain focused.`);
@@ -100,7 +182,7 @@ export const InterviewRoomView = () => {
                     return next;
                 });
 
-                // Report violation to backend
+                // Report tab-switch violation to backend
                 if (sessionId) {
                     try {
                         const token = localStorage.getItem('token');
@@ -111,7 +193,7 @@ export const InterviewRoomView = () => {
                                 'Authorization': `Bearer ${token}`,
                                 'Content-Type': 'application/json'
                             },
-                            body: JSON.stringify({ sessionId })
+                            body: JSON.stringify({ sessionId, violationType: 'tab_switch' })
                         });
                     } catch (err) {
                         console.error('Failed to log violation:', err);
@@ -139,8 +221,9 @@ export const InterviewRoomView = () => {
             document.removeEventListener('fullscreenchange', onFSChange);
             document.removeEventListener('visibilitychange', handleVisibilityChange);
             if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+            stopProctoring();
         };
-    }, [status, sessionId]);
+    }, [status, sessionId, startProctoring, stopProctoring]);
 
     // Handle initial gate entry and fullscreen request
     const handleStartInterview = async () => {
@@ -208,6 +291,7 @@ export const InterviewRoomView = () => {
                     // Reached end of turn count
                     setFeedbackData(data.feedback);
                     setStatus('completed');
+                    stopCamera();
                     if (document.fullscreenElement) document.exitFullscreen();
                 } else {
                     setCurrentQuestion(data.question);
@@ -248,6 +332,7 @@ export const InterviewRoomView = () => {
             if (res.ok) {
                 setFeedbackData(data.feedback);
                 setStatus('completed');
+                stopCamera();
             } else {
                 alert(data.message || 'Failed to generate feedback.');
                 navigate('/dashboard/assessments');
@@ -306,6 +391,7 @@ export const InterviewRoomView = () => {
     // 1. GATE / SECURITY PREVIEW PAGE
     // ─────────────────────────────────────────────────────────────────────────
     if (status === 'init' || status === 'gate' || status === 'loading_start') {
+        const canStart = proctorReady && cameraReady && status !== 'loading_start';
         return (
             <div style={styles.fullscreenBg}>
                 <div style={styles.gateCard}>
@@ -318,10 +404,55 @@ export const InterviewRoomView = () => {
                         The AI will conduct an active technical mock interview based on your resume, target role, and identified skill gaps.
                     </p>
 
+                    {/* Webcam Preview */}
+                    <div style={styles.gateWebcamWrapper}>
+                        <video
+                            ref={handleVideoRef}
+                            autoPlay
+                            playsInline
+                            muted
+                            style={styles.gateWebcamVideo}
+                        />
+                        <div style={styles.gateWebcamOverlay}>
+                            {!cameraReady && !proctorModelError && (
+                                <div style={styles.gateWebcamStatus}>
+                                    <Loader2 className="animate-spin" size={20} style={{ color: '#bf4624' }} />
+                                    <span>Requesting camera access...</span>
+                                </div>
+                            )}
+                            {cameraReady && proctorModelsLoading && (
+                                <div style={styles.gateWebcamStatus}>
+                                    <Loader2 className="animate-spin" size={20} style={{ color: '#bf4624' }} />
+                                    <span>Loading proctoring models...</span>
+                                </div>
+                            )}
+                            {cameraReady && !proctorModelsLoading && (
+                                <div style={{ ...styles.gateWebcamStatus, color: '#166534' }}>
+                                    <Eye size={18} />
+                                    <span>Camera & Proctoring Ready</span>
+                                </div>
+                            )}
+                            {proctorModelError && (
+                                <div style={{ ...styles.gateWebcamStatus, color: '#991b1b' }}>
+                                    <AlertCircle size={18} />
+                                    <span>{proctorModelError}</span>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
                     <div style={styles.rulesList}>
                         <div style={styles.ruleItem}>
                             <span style={styles.ruleBullet}>•</span>
                             <span><strong>Full-Screen Required:</strong> Exiting full-screen or switching tabs triggers a security violation. At 3 violations, the session auto-submits.</span>
+                        </div>
+                        <div style={styles.ruleItem}>
+                            <span style={styles.ruleBullet}>•</span>
+                            <span><strong>📷 Video Proctoring:</strong> Your camera must remain on. Mobile phones and unauthorized persons in the frame will be flagged as violations.</span>
+                        </div>
+                        <div style={styles.ruleItem}>
+                            <span style={styles.ruleBullet}>•</span>
+                            <span><strong>🔊 Audio Monitoring:</strong> External voices or sustained background noise will be detected and flagged.</span>
                         </div>
                         <div style={styles.ruleItem}>
                             <span style={styles.ruleBullet}>•</span>
@@ -335,13 +466,22 @@ export const InterviewRoomView = () => {
 
                     <button 
                         onClick={handleStartInterview} 
-                        disabled={status === 'loading_start'}
-                        style={styles.primaryBtn}
+                        disabled={!canStart}
+                        style={{
+                            ...styles.primaryBtn,
+                            opacity: canStart ? 1 : 0.6,
+                            cursor: canStart ? 'pointer' : 'not-allowed'
+                        }}
                     >
                         {status === 'loading_start' ? (
                             <>
                                 <Loader2 className="w-5 h-5 animate-spin" style={{ marginRight: '8px' }} />
                                 Calibrating AI Interviewer...
+                            </>
+                        ) : !proctorReady ? (
+                            <>
+                                <Loader2 className="w-5 h-5 animate-spin" style={{ marginRight: '8px' }} />
+                                Initializing Proctoring...
                             </>
                         ) : (
                             '🖥️ Enter Fullscreen & Start Live Interview'
@@ -458,6 +598,22 @@ export const InterviewRoomView = () => {
     // ─────────────────────────────────────────────────────────────────────────
     return (
         <div style={styles.interviewArenaBg}>
+            {/* Proctor violation toast overlay */}
+            {proctorAlert && (
+                <div style={styles.violationToast}>
+                    <div style={styles.violationToastInner}>
+                        {proctorAlert.type === 'phone_detected' && <Smartphone size={20} />}
+                        {proctorAlert.type === 'multiple_persons' && <Users size={20} />}
+                        {proctorAlert.type === 'audio_anomaly' && <Volume1 size={20} />}
+                        <span>
+                            {proctorAlert.type === 'phone_detected' && '📱 Mobile phone detected in camera'}
+                            {proctorAlert.type === 'multiple_persons' && '👥 Multiple persons detected'}
+                            {proctorAlert.type === 'audio_anomaly' && '🔊 External audio detected'}
+                        </span>
+                    </div>
+                </div>
+            )}
+
             {/* Topbar proctor state header */}
             <div style={styles.arenaHeader}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -465,6 +621,12 @@ export const InterviewRoomView = () => {
                     <div>
                         <span style={styles.arenaProctorTag}>AI PROCTORED ACTIVE</span>
                         <div style={styles.arenaViolations}>Violations: {violations}/3</div>
+                    </div>
+                    <div style={styles.cameraStatusDot}>
+                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: cameraReady ? '#16a34a' : '#ef4444' }} />
+                        <span style={{ fontSize: '0.72rem', color: '#6b6a67', fontWeight: 600 }}>
+                            {cameraReady ? 'Camera Active' : 'Camera Off'}
+                        </span>
                     </div>
                 </div>
 
@@ -564,11 +726,31 @@ export const InterviewRoomView = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Floating PiP Webcam Preview */}
+            <div style={styles.pipWebcam}>
+                <video
+                    ref={handleVideoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    style={styles.pipVideo}
+                />
+                <div style={styles.pipLabel}>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: cameraReady ? '#16a34a' : '#ef4444', animation: 'pulse 2s infinite' }} />
+                    <span>PROCTORED</span>
+                </div>
+            </div>
+
             <style>{`
                 @keyframes pulse {
                     0% { transform: scale(1); opacity: 0.8; }
                     50% { transform: scale(1.15); opacity: 0.3; }
                     100% { transform: scale(1); opacity: 0.8; }
+                }
+                @keyframes slideInToast {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
                 }
             `}</style>
         </div>
@@ -1049,5 +1231,103 @@ const styles = {
         cursor: 'pointer',
         borderBottom: '1px dashed #6b6a67',
         paddingBottom: '2px'
+    },
+
+    // ─── Proctoring Gate Styles ─────────────────────────────────────────
+    gateWebcamWrapper: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '360px',
+        margin: '0 auto 28px',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        border: '2px solid #e0d9cf',
+        background: '#111110',
+        aspectRatio: '4/3'
+    },
+    gateWebcamVideo: {
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        display: 'block',
+        transform: 'scaleX(-1)' // mirror for user
+    },
+    gateWebcamOverlay: {
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        padding: '12px',
+        background: 'linear-gradient(transparent, rgba(0,0,0,0.7))'
+    },
+    gateWebcamStatus: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        color: '#fff',
+        fontSize: '0.82rem',
+        fontWeight: 600
+    },
+
+    // ─── Proctoring Live Interview Styles ───────────────────────────────
+    cameraStatusDot: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        marginLeft: '12px',
+        padding: '4px 10px',
+        background: 'rgba(0,0,0,0.03)',
+        borderRadius: '20px'
+    },
+    violationToast: {
+        position: 'fixed',
+        top: '80px',
+        right: '24px',
+        zIndex: 9999,
+        animation: 'slideInToast 0.3s ease-out'
+    },
+    violationToastInner: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        background: '#991b1b',
+        color: '#fff',
+        padding: '14px 20px',
+        borderRadius: '12px',
+        fontSize: '0.9rem',
+        fontWeight: 700,
+        boxShadow: '0 8px 32px rgba(153,27,27,0.3)',
+        maxWidth: '360px'
+    },
+    pipWebcam: {
+        position: 'fixed',
+        bottom: '24px',
+        right: '24px',
+        width: '200px',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        border: '2px solid #e0d9cf',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
+        zIndex: 100,
+        background: '#111'
+    },
+    pipVideo: {
+        width: '100%',
+        height: '150px',
+        objectFit: 'cover',
+        display: 'block',
+        transform: 'scaleX(-1)'
+    },
+    pipLabel: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        padding: '6px 10px',
+        background: 'rgba(0,0,0,0.85)',
+        color: '#fff',
+        fontSize: '0.65rem',
+        fontWeight: 800,
+        letterSpacing: '0.1em',
+        textTransform: 'uppercase'
     }
 };

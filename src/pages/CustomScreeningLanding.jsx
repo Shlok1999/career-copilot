@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { FileText, CheckCircle, Sparkles, ShieldCheck, AlertTriangle, User, Mail, Upload, Mic, MicOff, Volume2, VolumeX, Send, Loader2 } from 'lucide-react';
+import useProctoring from '../hooks/useProctoring';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -61,6 +62,7 @@ const CustomScreeningLanding = () => {
     const [violations, setViolations] = useState(0);
     const [feedbackData, setFeedbackData] = useState(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
+    const [proctorReady, setProctorReady] = useState(false);
 
     const recognitionRef = React.useRef(null);
     const timerIntervalRef = React.useRef(null);
@@ -123,9 +125,87 @@ const CustomScreeningLanding = () => {
         };
     }, [takingInterview]);
 
+    // ── Proctoring Hook ───────────────────────────────────────────────
+    const handleProctorViolation = React.useCallback(async (violation) => {
+        setViolations(prev => {
+            const next = prev + 1;
+            if (next >= 3) {
+                alert('❌ 3 proctoring violations detected. Auto-submitting screening session for evaluation.');
+                handleConcludeInterview();
+            } else {
+                const labels = {
+                    phone_detected: '📱 Mobile phone detected in camera',
+                    multiple_persons: '👥 Multiple persons detected',
+                    audio_anomaly: '🔊 External audio/voice detected',
+                    no_face_detected: '👤 No face detected in camera',
+                    nervousness_detected: '⚠️ Nervousness or unusual expression detected'
+                };
+                alert(`⚠️ Warning: ${labels[violation.type] || 'Proctoring violation'} (${next}/3).`);
+            }
+            return next;
+        });
+
+        // Report to backend
+        if (recordId) {
+            try {
+                await fetch(`${API_URL}/api/companies/careers/interview/violation`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        recordId,
+                        violationType: violation.type,
+                        confidence: violation.confidence
+                    })
+                });
+            } catch (err) {
+                console.error('Failed to log proctoring violation:', err);
+            }
+        }
+    }, [recordId]);
+
+    const {
+        videoRef: proctorVideoRef,
+        cameraStream,
+        isModelLoading: proctorModelsLoading,
+        modelError: proctorModelError,
+        cameraReady,
+        initCamera,
+        loadModels,
+        startProctoring,
+        stopProctoring,
+        stopCamera
+    } = useProctoring({ onViolation: handleProctorViolation });
+
+    // Video ref callback to attach stream dynamically
+    const handleVideoRef = React.useCallback((node) => {
+        if (node && cameraStream && node.srcObject !== cameraStream) {
+            node.srcObject = cameraStream;
+        }
+        proctorVideoRef.current = node;
+    }, [cameraStream, proctorVideoRef]);
+
+    // Initialize camera + models when interview starts
+    useEffect(() => {
+        let cancelled = false;
+        if (takingInterview && !proctorReady && !proctorModelError) {
+            const init = async () => {
+                const camOk = await initCamera();
+                const modelsOk = await loadModels();
+                if (!cancelled && camOk && modelsOk) {
+                    setProctorReady(true);
+                }
+            };
+            init();
+        }
+        return () => { cancelled = true; };
+    }, [takingInterview, initCamera, loadModels, proctorReady, proctorModelError]);
+
     // Visibility and full-screen proctoring listeners
     useEffect(() => {
         if (!takingInterview || interviewStatus !== 'ongoing') return;
+
+        // Start proctoring detection loops when interview goes live
+        startProctoring();
 
         const onFSChange = () => setIsFullScreen(!!document.fullscreenElement);
         document.addEventListener('fullscreenchange', onFSChange);
@@ -148,7 +228,7 @@ const CustomScreeningLanding = () => {
                         await fetch(`${API_URL}/api/companies/careers/interview/violation`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ recordId })
+                            body: JSON.stringify({ recordId, violationType: 'tab_switch' })
                         });
                     } catch (err) {
                         console.error('Failed to log violation:', err);
@@ -176,14 +256,25 @@ const CustomScreeningLanding = () => {
             document.removeEventListener('fullscreenchange', onFSChange);
             document.removeEventListener('visibilitychange', handleVisibilityChange);
             if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+            stopProctoring();
         };
-    }, [takingInterview, interviewStatus, recordId]);
+    }, [takingInterview, interviewStatus, recordId, startProctoring, stopProctoring]);
 
     const handleStartScreeningInterview = async () => {
         try {
             setTakingInterview(true);
             setInterviewStatus('loading_start');
 
+            // 1. Request camera and microphone access first
+            const camOk = await initCamera();
+            if (!camOk) {
+                alert('Camera and microphone access is required to take the AI proctored interview.');
+                setTakingInterview(false);
+                setInterviewStatus('init');
+                return;
+            }
+
+            // 2. Begin the backend session
             const res = await fetch(`${API_URL}/api/companies/careers/interview/start`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -236,6 +327,7 @@ const CustomScreeningLanding = () => {
                 if (data.isFinished) {
                     setFeedbackData(data.feedback);
                     setInterviewStatus('completed');
+                    stopCamera();
                     if (document.fullscreenElement) document.exitFullscreen();
                 } else {
                     setCurrentQuestion(data.question);
@@ -274,6 +366,7 @@ const CustomScreeningLanding = () => {
             if (res.ok) {
                 setFeedbackData(data.feedback);
                 setInterviewStatus('completed');
+                stopCamera();
             } else {
                 alert(data.message || 'Failed to complete interview.');
                 setInterviewStatus('ongoing');
@@ -433,6 +526,7 @@ const CustomScreeningLanding = () => {
     // ── B2B Screening AI Voice Interview Arena ──
     if (takingInterview) {
         if (interviewStatus === 'loading_start') {
+            const canStart = proctorReady && cameraReady;
             return (
                 <div style={arenaStyles.fullscreenBg}>
                     <div style={{ textAlign: 'center' }}>
@@ -443,6 +537,29 @@ const CustomScreeningLanding = () => {
                         <p style={{ color: '#6b6a67', marginTop: '10px', fontSize: '0.9rem', maxWidth: '360px', margin: '10px auto 0' }}>
                             Our AI interviewer is initializing and studying your resume analysis against the {job.title} job profile.
                         </p>
+
+                        <div style={{ marginTop: '24px', position: 'relative', width: '320px', height: '240px', margin: '24px auto', background: '#000', borderRadius: '16px', overflow: 'hidden' }}>
+                            <video ref={handleVideoRef} autoPlay playsInline muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            {!cameraReady && !proctorModelError && (
+                                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff', background: 'rgba(0,0,0,0.5)' }}>
+                                    <Loader2 className="animate-spin" size={24} style={{ marginBottom: '8px' }} />
+                                    <span>Requesting camera access...</span>
+                                </div>
+                            )}
+                            {cameraReady && proctorModelsLoading && (
+                                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff', background: 'rgba(0,0,0,0.5)' }}>
+                                    <Loader2 className="animate-spin" size={24} style={{ marginBottom: '8px' }} />
+                                    <span>Loading proctoring models...</span>
+                                </div>
+                            )}
+                            {proctorModelError && (
+                                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#ef4444', background: 'rgba(0,0,0,0.8)', padding: '16px', textAlign: 'center' }}>
+                                    <AlertTriangle size={24} style={{ marginBottom: '8px' }} />
+                                    <span style={{ fontSize: '0.85rem' }}>{proctorModelError}</span>
+                                </div>
+                            )}
+                        </div>
+
                     </div>
                 </div>
             );
@@ -613,7 +730,7 @@ const CustomScreeningLanding = () => {
                             )}
                         </div>
 
-                        <button 
+                        <button
                             onClick={() => speakText(currentQuestion)}
                             style={arenaStyles.listenAgainBtn}
                             disabled={interviewStatus === 'loading_turn'}
@@ -625,8 +742,8 @@ const CustomScreeningLanding = () => {
                     {/* Right: Response capturing */}
                     <div style={arenaStyles.responsePanel}>
                         <h3 style={arenaStyles.responseTitle}>Your Response</h3>
-                        
-                        <textarea 
+
+                        <textarea
                             value={transcript}
                             onChange={(e) => setTranscript(e.target.value)}
                             placeholder="Speak clearly using the microphone button below, or type your answer directly here..."
@@ -636,7 +753,7 @@ const CustomScreeningLanding = () => {
 
                         <div style={arenaStyles.voiceControlBar}>
                             <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                                <button 
+                                <button
                                     onClick={toggleListening}
                                     style={{
                                         ...arenaStyles.micToggleBtn,
@@ -657,7 +774,7 @@ const CustomScreeningLanding = () => {
                                 </div>
                             </div>
 
-                            <button 
+                            <button
                                 onClick={handleNextTurn}
                                 disabled={!transcript.trim() || interviewStatus === 'loading_turn'}
                                 style={{
@@ -672,7 +789,7 @@ const CustomScreeningLanding = () => {
                         </div>
 
                         <div style={arenaStyles.footerOptions}>
-                            <button 
+                            <button
                                 onClick={handleConcludeInterview}
                                 style={arenaStyles.concludeEarlyBtn}
                                 disabled={interviewStatus === 'loading_turn'}
@@ -682,6 +799,16 @@ const CustomScreeningLanding = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* Floating PiP Webcam Preview */}
+                <div style={{ position: 'fixed', bottom: '24px', right: '24px', width: '240px', height: '160px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.15)', border: '2px solid rgba(255,255,255,0.1)', background: '#000', zIndex: 100 }}>
+                    <video ref={handleVideoRef} autoPlay playsInline muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', padding: '4px 10px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.7rem', fontWeight: 700, color: '#fff', letterSpacing: '0.04em' }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: cameraReady ? '#16a34a' : '#ef4444', animation: 'pulse 2s infinite' }} />
+                        <span>PROCTORED</span>
+                    </div>
+                </div>
+
                 <style>{`
                     @keyframes pulse {
                         0% { transform: scale(1); opacity: 0.8; }
