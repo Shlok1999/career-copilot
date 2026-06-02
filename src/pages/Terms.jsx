@@ -7,7 +7,7 @@ function Terms() {
     <div style={{ background: 'var(--bg-color)', minHeight: '100vh', padding: '60px 24px' }}>
       <div className="container" style={{ maxWidth: '800px', background: '#fff', padding: '60px', borderRadius: '24px', boxShadow: '0 10px 40px rgba(0,0,0,0.03)' }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', marginBottom: '40px', overflow: 'hidden', height: '80px' }}>
-          <img src={logoUrl} alt="Playtree Logo" style={{ height: '80px', transform: 'scale(3.5)', transformOrigin: 'left center' }} />
+          <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '80px', transform: 'scale(3.5)', transformOrigin: 'left center' }} />
         </Link>
         <h1 style={{ fontSize: '3rem', marginBottom: '24px' }}>Terms of Service</h1>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Last updated: May 2026</p>

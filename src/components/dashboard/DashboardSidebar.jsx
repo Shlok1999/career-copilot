@@ -31,7 +31,7 @@ export const DashboardSidebar = ({
       transform: sidebarOpen ? 'translateX(0)' : 'translateX(-100%)',
     }} className="sidebar">
       <div style={{ padding: '0 24px', display: 'flex', alignItems: 'center', marginBottom: '40px' }}>
-        <img src={logoUrl} alt="Playtree Logo" style={{ height: '40px', width: 'auto', transform: 'scale(1.8)', transformOrigin: 'left center' }} />
+        <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '55px', width: 'auto', transform: 'scale(2.2)', transformOrigin: 'left center' }} />
       </div>
 
       <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>

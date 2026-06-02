@@ -40,7 +40,7 @@ const ForgotPassword = () => {
             <div style={{ width: '100%', maxWidth: '400px', background: '#fff', padding: '40px', borderRadius: '24px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
                     <Link to="/">
-                        <img src={logoUrl} alt="Playtree" style={{ height: '32px', marginBottom: '24px' }} />
+                        <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '50px', transform: 'scale(2.2)', marginBottom: '24px' }} />
                     </Link>
                     <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1e293b', marginBottom: '8px' }}>Forgot Password?</h1>
                     <p style={{ color: '#64748b' }}>No worries, we'll send you reset instructions.</p>

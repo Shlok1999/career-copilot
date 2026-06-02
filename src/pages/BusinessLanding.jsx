@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { ShieldCheck, Video, HelpCircle, FileText, CheckCircle2, ChevronRight, HelpCircle as PhoneCall, Globe, ArrowRight } from 'lucide-react';
 import logoUrl from '../assets/slashcareers.png';
+import logoPlaytree from '../assets/logo_playtree.png';
 
 export const BusinessLanding = () => {
     const navigate = useNavigate();
@@ -48,14 +49,14 @@ export const BusinessLanding = () => {
             {/* Top Navbar */}
             <nav style={styles.nav}>
                 <div style={styles.navContainer}>
-                    <img
-                        src={logoUrl}
-                        alt="Playtree Logo"
-                        style={styles.navLogo}
-                        onClick={() => navigate('/')}
-                    />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }} onClick={() => navigate('/')}>
+                        <img
+                            src={logoUrl}
+                            alt="SlashCareers Logo"
+                            style={styles.navLogo}
+                        />
+                    </div>
                     <div style={styles.navLinks}>
-
                         <a href="#demo" style={styles.navLink}>Product Demo</a>
                         <a href="#register" style={styles.navBtnPrimary}>Schedule Demo</a>
                     </div>
@@ -316,7 +317,7 @@ export const BusinessLanding = () => {
             {/* Footer */}
             <footer style={styles.footer}>
                 <div style={styles.container}>
-                    <p>© {new Date().getFullYear()} SlashCareers Inc. All rights reserved. Enterprise level applicant screening solutions.</p>
+                    <p>© {new Date().getFullYear()} Slashcareers by Playtree.in. All rights reserved. Enterprise-level candidate screening solutions.</p>
                 </div>
             </footer>
         </div>
@@ -347,11 +348,21 @@ const styles = {
         alignItems: 'center'
     },
     navLogo: {
-        height: '56px',
+        height: '75px',
         width: 'auto',
-        transform: 'scale(1.8)',
-        transformOrigin: 'left center',
-        cursor: 'pointer'
+        transform: 'scale(2.2)',
+        transformOrigin: 'left center'
+    },
+    badgeLabel: {
+        fontSize: '0.68rem',
+        fontWeight: 800,
+        color: '#bf4624',
+        border: '1px solid #bf4624',
+        padding: '3px 8px',
+        borderRadius: '4px',
+        letterSpacing: '0.05em',
+        fontFamily: "'Space Grotesk', sans-serif",
+        marginLeft: '40px'
     },
     navLinks: {
         display: 'flex',

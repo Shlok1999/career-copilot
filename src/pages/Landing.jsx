@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FileText, TrendingUp, Target, RefreshCw, Map, Award, ChevronRight, Zap, CheckCircle2 } from 'lucide-react';
-import logoUrl from '../assets/slashcareers.png';
+import logoUrl from '../assets/logo_playtree.png';
 
 const features = [
   {
@@ -58,12 +58,14 @@ function Landing() {
       {/* Navbar */}
       <nav style={{ padding: '20px 0', borderBottom: '1px solid var(--card-border)', background: 'var(--bg-color)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <img src={logoUrl} alt="Playtree Logo" style={{ height: '60px', width: 'auto', transform: 'scale(2)', transformOrigin: 'left center' }} />
-          </div>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <img src={logoUrl} alt="Playtree Logo" style={{ height: '48px', width: 'auto', objectFit: 'contain' }} />
+            <span style={{ fontSize: '1.25rem', fontWeight: 800, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>Mock Practice</span>
+          </Link>
           <div className={`responsive-nav-links ${isMenuOpen ? 'active' : ''}`}>
             <a href="#features" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '16px', fontSize: '0.9rem' }}>Features</a>
             <a href="#pricing" onClick={() => setIsMenuOpen(false)} style={{ fontWeight: 600, color: 'var(--text-secondary)', marginRight: '24px', fontSize: '0.9rem' }}>Pricing</a>
+            <Link to="/business" style={{ fontWeight: 600, color: 'var(--accent-primary)', marginRight: '24px', fontSize: '0.9rem', textDecoration: 'none' }}>Looking to Hire?</Link>
             {isAuthenticated ? (
               <Link to="/dashboard" className="btn-primary" style={{ textDecoration: 'none' }}>Dashboard</Link>
             ) : (
@@ -92,17 +94,17 @@ function Landing() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="pill">⚡ AI Career Co-Pilot</span>
+            <span className="pill">⚡ Playtree Mock Practice</span>
             <h1 style={{ fontSize: '4.2rem', marginBottom: '24px', lineHeight: 1.05, fontWeight: 700, letterSpacing: '-0.04em' }}>
-              From Confused to <br />
-              <span className="gradient-text">Job Ready.</span>
+              From Practice to <br />
+              <span className="gradient-text">Perfect Score.</span>
             </h1>
             <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '480px', lineHeight: 1.65 }}>
-              Stop guessing what companies want. Analyze your resume against real market demand, identify skill gaps, and follow AI-generated learning roadmaps.
+              Master your technical depth. Standardize your assessment preparation with high-fidelity mock MCQ exams, custom AI learning roadmaps, and proctored interview voice rooms.
             </p>
             <div className="hero-buttons" style={{ marginBottom: '32px' }}>
               <Link to={isAuthenticated ? "/dashboard" : "/login"} className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-                Analyze My Resume <ChevronRight className="w-4 h-4" />
+                Start Practice MCQs <ChevronRight className="w-4 h-4" />
               </Link>
               {!isAuthenticated && (
                 <Link to="/login" className="btn-secondary" style={{ textDecoration: 'none' }}>
@@ -292,12 +294,12 @@ function Landing() {
         <div className="container">
           <div className="glass-card" style={{ padding: '80px 24px', textAlign: 'center', background: 'linear-gradient(135deg, rgba(191,70,36,0.05), rgba(212,81,42,0.08))', position: 'relative', overflow: 'hidden', border: '1px solid var(--card-border)' }}>
             <div style={{ position: 'absolute', top: '0', left: '0', right: '0', height: '3px', background: 'var(--accent-primary)' }}></div>
-            <h2 className="cta-title" style={{ marginBottom: '24px', letterSpacing: '-0.03em' }}>Ready to get hired?</h2>
+            <h2 className="cta-title" style={{ marginBottom: '24px', letterSpacing: '-0.03em' }}>Ready to maximize your readiness?</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '40px', maxWidth: '600px', margin: '0 auto 40px auto' }}>
-              Join thousands of students and career switchers who use SlashCareers to land their dream jobs.
+              Join thousands of students and career switchers who use Playtree Mock Practice to prepare, analyze, and test their skills.
             </p>
             <Link to={isAuthenticated ? "/dashboard" : "/signup"} className="btn-primary" style={{ display: 'inline-block', padding: '18px 48px', fontSize: '1.25rem', textDecoration: 'none' }}>
-              {isAuthenticated ? "Go to Dashboard" : "Start For Free Today"}
+              {isAuthenticated ? "Go to Dashboard" : "Start Mock Practice Today"}
             </Link>
           </div>
         </div>
@@ -307,9 +309,10 @@ function Landing() {
       <footer style={{ borderTop: '1px solid var(--card-border)', padding: '40px 0', textAlign: 'center', color: 'var(--text-secondary)', background: 'var(--bg-color)' }}>
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <img src={logoUrl} alt="Playtree Logo" style={{ height: '50px', width: 'auto', transform: 'scale(1.8)', transformOrigin: 'left center' }} />
-            </div>
+            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <img src={logoUrl} alt="Playtree Logo" style={{ height: '42px', width: 'auto', objectFit: 'contain' }} />
+              <span style={{ fontSize: '1.1rem', fontWeight: 800, fontFamily: 'var(--font-heading)', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>Mock Practice</span>
+            </Link>
 
             <div style={{ display: 'flex', gap: '20px', fontSize: '0.9rem' }}>
               <Link to="/terms" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Terms of Service</Link>
@@ -317,7 +320,7 @@ function Landing() {
               <Link to="/refunds" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Refund Policy</Link>
             </div>
 
-            <p style={{ fontSize: '0.9rem' }}>© 2026 SlashCareers. Built with 🚀 by Shlok Ranjan.</p>
+            <p style={{ fontSize: '0.9rem' }}>© 2026 Playtree.in. Built with 🚀 by Shlok Ranjan.</p>
           </div>
         </div>
       </footer>

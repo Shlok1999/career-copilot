@@ -46,7 +46,7 @@ function Signup() {
       <div className="glass-card" style={{ width: '100%', maxWidth: '400px', padding: '40px', background: '#fff' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div style={{ height: '80px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px', overflow: 'hidden' }}>
-            <img src={logoUrl} alt="Playtree Logo" style={{ height: '80px', width: 'auto', transform: 'scale(3.5)' }} />
+            <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '80px', width: 'auto', transform: 'scale(4.0)' }} />
           </div>
           <h1 style={{ fontSize: '2rem', marginBottom: '8px' }}>Create an account</h1>
           <p style={{ color: 'var(--text-secondary)' }}>Start your journey with SlashCareers</p>
