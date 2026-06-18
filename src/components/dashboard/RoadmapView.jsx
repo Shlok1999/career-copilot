@@ -65,7 +65,7 @@ export const RoadmapView = () => {
 
   const handleScheduleTest = async () => {
     if (selectedSkills.length === 0) {
-      alert("Please select at least one skill to schedule a test.");
+      alert("Please select at least one skill to start a test.");
       return;
     }
 
@@ -83,19 +83,18 @@ export const RoadmapView = () => {
 
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.message || "Failed to schedule test");
+        throw new Error(data.message || "Failed to start test");
       }
 
       setIsTestScheduled(true);
-      const gcalUrl = getCalendarLink();
-      window.open(gcalUrl, '_blank');
+      navigate('/dashboard/assessments');
     } catch (err) {
       alert(err.message);
     }
   };
 
   const handleClearTest = async () => {
-    if (!window.confirm("Are you sure you want to clear your scheduled test?")) return;
+    if (!window.confirm("Are you sure you want to clear your test?")) return;
 
     try {
       const token = localStorage.getItem('token');
@@ -135,7 +134,7 @@ export const RoadmapView = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
         <div>
           <h2 style={{ fontSize: '1.5rem', marginBottom: '8px', textTransform: 'capitalize' }}>Career Enhancement Roadmap</h2>
-          <p style={{ color: 'var(--text-secondary)' }}>Pick 3 skills to master and schedule your weekend assessment.</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Pick 3 skills to master and start your assessment.</p>
         </div>
       </div>
 
@@ -231,14 +230,14 @@ export const RoadmapView = () => {
                 {!isTestScheduled && selectedSkills.length > 0 && (
                   <div style={{ marginTop: '16px', padding: '24px', background: 'var(--accent-primary)', borderRadius: '16px', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '4px' }}>Ready to Schedule?</h4>
-                      <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>You've selected {selectedSkills.length} skills. Set your test date and schedule your assessment.</p>
+                      <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '4px' }}>Ready to Start?</h4>
+                      <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>You've selected {selectedSkills.length} skills. Start your assessment now.</p>
                     </div>
                     <button
                       onClick={handleScheduleTest}
                       style={{ padding: '12px 24px', borderRadius: '10px', background: '#fff', color: 'var(--accent-primary)', border: 'none', fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                     >
-                      Schedule Assessment
+                      Start Assessment
                     </button>
                   </div>
                 )}

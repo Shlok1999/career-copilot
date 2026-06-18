@@ -27,7 +27,7 @@ export const AssessmentsView = () => {
   }, []);
 
   const handleClearTest = async () => {
-    if (!window.confirm("Are you sure you want to clear your scheduled test?")) return;
+    if (!window.confirm("Are you sure you want to clear your test?")) return;
 
     try {
       const token = localStorage.getItem('token');
@@ -60,7 +60,7 @@ export const AssessmentsView = () => {
             onClick={handleClearTest}
             style={{ padding: '8px 16px', borderRadius: '8px', background: '#fee2e2', color: '#b91c1c', border: 'none', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}
           >
-            Cancel Scheduled Test
+            Cancel Active Test
           </button>
         )}
       </div>
@@ -72,7 +72,7 @@ export const AssessmentsView = () => {
           </div>
           <h3 style={{ fontSize: '1.25rem', marginBottom: '12px' }}>No Active Tests</h3>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', margin: '0 auto 24px' }}>
-            Go to the <strong>Roadmaps</strong> tab to select skills and schedule your next weekend assessment.
+            Go to the <strong>Roadmaps</strong> tab to select skills and start your assessment.
           </p>
         </div>
       ) : (
@@ -82,8 +82,8 @@ export const AssessmentsView = () => {
               <Calendar className="w-6 h-6" />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Upcoming Assessment</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Scheduled for {new Date(activeTest.testDate).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Active Assessment</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Created on {new Date(activeTest.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
             </div>
           </div>
 
