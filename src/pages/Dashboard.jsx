@@ -46,7 +46,7 @@ export function Dashboard() {
     navigate('/');
   };
 
-  const handleWaitlist = async (amount = 99, plan = 'basic') => {
+  const handleWaitlist = async (amount = 49, plan = 'basic') => {
     try {
       setLoadingWaitlist(true);
       const token = localStorage.getItem('token');

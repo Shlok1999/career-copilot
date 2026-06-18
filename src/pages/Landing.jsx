@@ -255,7 +255,7 @@ function Landing() {
               <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Basic Pro</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Get a deep dive into your resume.</p>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', marginBottom: '24px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹99</div>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹49</div>
                 <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/resume</div>
               </div>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -273,7 +273,7 @@ function Landing() {
               <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Full Access</h3>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Complete career preparation module.</p>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', marginBottom: '24px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹149</div>
+                <div style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1 }}>₹99</div>
                 <div style={{ color: 'var(--text-secondary)', marginBottom: '4px' }}>/month</div>
               </div>
               <ul style={{ listStyle: 'none', padding: 0, marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '12px' }}>

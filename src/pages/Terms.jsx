@@ -30,7 +30,7 @@ function Terms() {
 
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>4. Subscription and Payments</h2>
-            <p>Some features require a paid subscription. We offer two tiers: "Basic Pro" (₹99 per resume analysis) and "Full Access" (₹149 per month for complete module access). Payments are non-refundable except as specified in our Refund Policy. We reserve the right to change pricing for future subscriptions with notice.</p>
+            <p>Some features require a paid subscription. We offer two tiers: "Basic Pro" (₹49 per resume analysis) and "Full Access" (₹99 per month for complete module access). Payments are non-refundable except as specified in our Refund Policy. We reserve the right to change pricing for future subscriptions with notice.</p>
           </section>
 
           <section>

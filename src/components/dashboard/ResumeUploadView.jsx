@@ -302,12 +302,12 @@ export const ResumeUploadView = () => {
                     <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Get deep seniority gap analysis and personalized resume writing enhancements.</p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
-                      <button onClick={() => handleWaitlist(99, 'basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}>
+                      <button onClick={() => handleWaitlist(49, 'basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '16px', borderRadius: '12px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: '0 4px 12px rgba(234,88,12,0.2)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                           <span>Upgrade to Premium</span>
-                          <span>₹99</span>
+                          <span>₹49</span>
                         </div>
-                        <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.8)', fontWeight: 400 }}>Pay Rs 99 per resume</div>
+                        <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.8)', fontWeight: 400 }}>Pay Rs 49 per resume</div>
                       </button>
                     </div>
                   </div>

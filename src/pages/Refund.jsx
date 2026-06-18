@@ -20,7 +20,7 @@ function Refund() {
 
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>2. Subscription and Service Cancellations</h2>
-            <p>Our "Full Access" subscription is billed on a monthly basis (₹149/mo). You can cancel at any time to prevent future charges. Upon cancellation, you will retain access until the end of your 30-day period. "Basic Pro" (₹99 per resume) purchases provide immediate one-time service and are non-refundable once the analysis is generated. No prorated refunds will be provided.</p>
+            <p>Our "Full Access" subscription is billed on a monthly basis (₹99/mo). You can cancel at any time to prevent future charges. Upon cancellation, you will retain access until the end of your 30-day period. "Basic Pro" (₹49 per resume) purchases provide immediate one-time service and are non-refundable once the analysis is generated. No prorated refunds will be provided.</p>
           </section>
 
           <section>

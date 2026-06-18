@@ -43,7 +43,7 @@ export const DashboardSidebar = ({
             return (
               <div
                 key={tab.id}
-                title="Upgrade to Pro (₹149/month) to unlock"
+                title="Upgrade to Pro (₹99/month) to unlock"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -111,13 +111,13 @@ export const DashboardSidebar = ({
           <div style={{ background: 'linear-gradient(135deg, #f59e0b, #ea580c)', padding: '16px', borderRadius: '12px', color: '#fff', marginBottom: '16px' }}>
             <h4 style={{ fontWeight: 700, marginBottom: '8px', fontSize: '0.95rem' }}>Premium Access</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <button disabled={loadingWaitlist} onClick={() => handleWaitlist(99, 'basic')} style={{ width: '100%', padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem', textAlign: 'left' }}>
+              <button disabled={loadingWaitlist} onClick={() => handleWaitlist(49, 'basic')} style={{ width: '100%', padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem', textAlign: 'left' }}>
                 <div style={{ fontSize: '0.7rem', opacity: 0.8 }}>Resume Analysis</div>
-                <div>₹99 <span style={{ fontSize: '0.7rem', fontWeight: 400 }}>per resume</span></div>
+                <div>₹49 <span style={{ fontSize: '0.7rem', fontWeight: 400 }}>per resume</span></div>
               </button>
-              <button disabled={loadingWaitlist} onClick={() => handleWaitlist(149, 'full_access')} style={{ width: '100%', padding: '10px', borderRadius: '8px', background: '#fff', color: '#ea580c', border: 'none', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem', textAlign: 'left' }}>
+              <button disabled={loadingWaitlist} onClick={() => handleWaitlist(99, 'full_access')} style={{ width: '100%', padding: '10px', borderRadius: '8px', background: '#fff', color: '#ea580c', border: 'none', fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem', textAlign: 'left' }}>
                 <div style={{ fontSize: '0.7rem', opacity: 0.8 }}>Complete Module</div>
-                <div>₹149 <span style={{ fontSize: '0.7rem', fontWeight: 400 }}>/ month</span></div>
+                <div>₹99 <span style={{ fontSize: '0.7rem', fontWeight: 400 }}>/ month</span></div>
               </button>
             </div>
           </div>

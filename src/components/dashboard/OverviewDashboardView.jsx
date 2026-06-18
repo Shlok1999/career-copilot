@@ -234,8 +234,8 @@ export const OverviewDashboardView = () => {
                           </div>
                           <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: 'var(--text-primary)' }}>Unlock Deep Market Insights</h3>
                           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>Get the full executive summary, skill gap analysis, and actionable hiring recommendations.</p>
-                          <button onClick={() => handleWaitlist(99, 'basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '12px', borderRadius: '8px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 4px 6px -1px rgba(234,88,12,0.2)' }}>
-                            {loadingWaitlist ? 'Processing...' : 'Unlock Full Report for ₹99'}
+                          <button onClick={() => handleWaitlist(49, 'basic')} disabled={loadingWaitlist} style={{ width: '100%', padding: '12px', borderRadius: '8px', background: 'var(--accent-primary)', color: '#fff', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 4px 6px -1px rgba(234,88,12,0.2)' }}>
+                            {loadingWaitlist ? 'Processing...' : 'Unlock Full Report for ₹49'}
                           </button>
                         </div>
                       </div>

@@ -13,7 +13,7 @@ const ProGate = ({ children, feature = 'this feature' }) => {
     if (isPro) return children;
 
     const handleUpgrade = () => {
-        if (ctx.handleWaitlist) ctx.handleWaitlist(149, 'full_access');
+        if (ctx.handleWaitlist) ctx.handleWaitlist(99, 'full_access');
     };
 
     return (
@@ -82,7 +82,7 @@ const ProGate = ({ children, feature = 'this feature' }) => {
                         boxShadow: '0 6px 20px rgba(249,115,22,0.3)',
                     }}
                 >
-                    Upgrade to Pro — ₹149/month
+                    Upgrade to Pro — ₹99/month
                 </button>
                 <p style={{ marginTop: '12px', fontSize: '0.78rem', color: '#94a3b8' }}>
                     One-time setup · Cancel anytime
