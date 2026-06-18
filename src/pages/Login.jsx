@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import logoUrl from '../assets/slashcareers.png';
+import logoUrl from '../assets/logo_playtree.png';
 
 function Login() {
   const navigate = useNavigate();
@@ -70,11 +70,11 @@ function Login() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
       <div className="glass-card" style={{ width: '100%', maxWidth: '400px', padding: '40px', background: '#fff' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div style={{ height: '80px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px', overflow: 'hidden' }}>
-            <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '80px', width: 'auto', transform: 'scale(4.0)' }} />
+          <div style={{ height: '65px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px', overflow: 'hidden' }}>
+            <img src={logoUrl} alt="Playtree Logo" style={{ height: '55px', width: 'auto', objectFit: 'contain' }} />
           </div>
           <h1 style={{ fontSize: '2rem', marginBottom: '8px' }}>Welcome back</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Log in to your SlashCareers account</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Log in to your Playtree account</p>
         </div>
 
         {error && (

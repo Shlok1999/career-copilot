@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import logoUrl from '../assets/slashcareers.png';
+import logoUrl from '../assets/logo_playtree.png';
 
 function Signup() {
   const navigate = useNavigate();
@@ -45,11 +45,11 @@ function Signup() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
       <div className="glass-card" style={{ width: '100%', maxWidth: '400px', padding: '40px', background: '#fff' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div style={{ height: '80px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px', overflow: 'hidden' }}>
-            <img src={logoUrl} alt="SlashCareers Logo" style={{ height: '80px', width: 'auto', transform: 'scale(4.0)' }} />
+          <div style={{ height: '65px', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '16px', overflow: 'hidden' }}>
+            <img src={logoUrl} alt="Playtree Logo" style={{ height: '55px', width: 'auto', objectFit: 'contain' }} />
           </div>
           <h1 style={{ fontSize: '2rem', marginBottom: '8px' }}>Create an account</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Start your journey with SlashCareers</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Start your journey with Playtree</p>
         </div>
 
         {error && (

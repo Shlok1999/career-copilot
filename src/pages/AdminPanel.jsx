@@ -29,6 +29,87 @@ const AdminPanel = () => {
     const [loading, setLoading] = useState(false);
     const [expandedRows, setExpandedRows] = useState({});
 
+    const [selectedUserIds, setSelectedUserIds] = useState([]);
+    const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+    const [emailSubject, setEmailSubject] = useState('');
+    const [emailBody, setEmailBody] = useState('');
+    const [recipientType, setRecipientType] = useState('all');
+    const [emailSending, setEmailSending] = useState(false);
+    const [emailResult, setEmailResult] = useState(null);
+
+    const handleSelectUser = (userId) => {
+        setSelectedUserIds(prev => {
+            if (prev.includes(userId)) {
+                return prev.filter(id => id !== userId);
+            } else {
+                return [...prev, userId];
+            }
+        });
+    };
+
+    const handleSelectAllUsers = (e) => {
+        if (e.target.checked) {
+            const allIds = (data.users || []).map(u => u._id);
+            setSelectedUserIds(allIds);
+        } else {
+            setSelectedUserIds([]);
+        }
+    };
+
+    const openComposeModal = () => {
+        setEmailSubject('SlashCareers Update: Exciting News!');
+        setEmailBody(`<h2>Hello {{name}},</h2>\n<p>We are thrilled to announce a new addition to your career copilot: <strong>Live AI Mock Interviews</strong> are now live!</p>\n<p>Based on your profile as a {{targetRole}}, you can practice custom questions focusing on your skills and prepare with realistic assessments. Head over to the dashboard to try it out.</p>`);
+        setRecipientType(selectedUserIds.length > 0 ? 'selected' : 'all');
+        setEmailResult(null);
+        setIsEmailModalOpen(true);
+    };
+
+    const handleSendEmail = async (e) => {
+        e.preventDefault();
+        if (!emailSubject || !emailBody) {
+            alert('Subject and body are required.');
+            return;
+        }
+        if (recipientType === 'selected' && selectedUserIds.length === 0) {
+            alert('No users selected.');
+            return;
+        }
+
+        setEmailSending(true);
+        setEmailResult(null);
+
+        try {
+            const token = localStorage.getItem('adminToken');
+            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+            const res = await fetch(`${API_URL}/api/admin/send-email`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    subject: emailSubject,
+                    body: emailBody,
+                    recipientType,
+                    selectedIds: selectedUserIds
+                })
+            });
+
+            const result = await res.json();
+            if (res.ok) {
+                setEmailResult(`Email campaign successfully completed! Sent: ${result.sent}, Failed: ${result.failed}`);
+                setSelectedUserIds([]); // clear selection
+            } else {
+                alert(result.message || 'Failed to send emails.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Network error while dispatching email.');
+        } finally {
+            setEmailSending(false);
+        }
+    };
+
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
@@ -170,6 +251,20 @@ const AdminPanel = () => {
                         </button>
                     ))}
                 </div>
+
+                {activeTab === 'users' && (
+                    <div style={{ background: '#fff', padding: '16px 24px', border: '1px solid #e2e8f0', borderRadius: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                        <div style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: 600 }}>
+                            {selectedUserIds.length} users selected out of {data.users.length}
+                        </div>
+                        <button 
+                            onClick={openComposeModal} 
+                            style={{ background: '#ea580c', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 20px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+                        >
+                            ✉️ Compose & Send Email
+                        </button>
+                    </div>
+                )}
 
                 {loading ? (
                     <div style={{ padding: '100px', textAlign: 'center', color: '#64748b', background: '#fff', borderRadius: '16px', border: '1px solid #e2e8f0' }}>Loading data...</div>
@@ -383,6 +478,14 @@ const AdminPanel = () => {
                             <thead style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
                                 {activeTab === 'users' && (
                                     <tr>
+                                        <th style={{ padding: '16px 24px', width: '50px' }}>
+                                            <input 
+                                                type="checkbox" 
+                                                checked={data.users.length > 0 && selectedUserIds.length === data.users.length}
+                                                onChange={handleSelectAllUsers}
+                                                style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                                            />
+                                        </th>
                                         <th style={{ padding: '16px 24px' }}>Name</th>
                                         <th style={{ padding: '16px 24px' }}>Email</th>
                                         <th style={{ padding: '16px 24px' }}>Plan</th>
@@ -424,6 +527,14 @@ const AdminPanel = () => {
                                         <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
                                             {activeTab === 'users' && (
                                                 <>
+                                                    <td style={{ padding: '16px 24px', width: '50px' }}>
+                                                        <input 
+                                                            type="checkbox" 
+                                                            checked={selectedUserIds.includes(item._id)}
+                                                            onChange={() => handleSelectUser(item._id)}
+                                                            style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                                                        />
+                                                    </td>
                                                     <td style={{ padding: '16px 24px', fontWeight: 600 }}>{item.name}</td>
                                                     <td style={{ padding: '16px 24px', color: '#64748b' }}>{item.email}</td>
                                                     <td style={{ padding: '16px 24px' }}>
@@ -513,6 +624,101 @@ const AdminPanel = () => {
                     </div>
                 )}
             </div>
+
+            {/* Compose Email Modal */}
+            {isEmailModalOpen && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' }}>
+                    <div style={{ background: '#fff', borderRadius: '20px', width: '100%', maxWidth: '650px', padding: '36px', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)', display: 'flex', flexDirection: 'column', gap: '24px', maxHeight: '90vh', overflowY: 'auto' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>Compose Custom Email Draft</h2>
+                            <button onClick={() => setIsEmailModalOpen(false)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#94a3b8' }}>&times;</button>
+                        </div>
+
+                        {emailResult ? (
+                            <div style={{ background: '#ecfdf5', border: '1px solid #059669', borderRadius: '12px', padding: '20px', textAlign: 'center' }}>
+                                <p style={{ color: '#047857', fontWeight: 700, margin: 0 }}>{emailResult}</p>
+                                <button onClick={() => setIsEmailModalOpen(false)} style={{ background: '#059669', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 20px', marginTop: '16px', fontWeight: 700, cursor: 'pointer' }}>Close Modal</button>
+                            </div>
+                        ) : (
+                            <form onSubmit={handleSendEmail} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: '#475569' }}>Recipient Group</label>
+                                    <div style={{ display: 'flex', gap: '20px' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem', color: '#334155' }}>
+                                            <input 
+                                                type="radio" 
+                                                name="recipientType" 
+                                                value="all" 
+                                                checked={recipientType === 'all'} 
+                                                onChange={() => setRecipientType('all')} 
+                                            />
+                                            All Users ({data.users.length})
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.9rem', color: '#334155', opacity: selectedUserIds.length === 0 ? 0.5 : 1 }}>
+                                            <input 
+                                                type="radio" 
+                                                name="recipientType" 
+                                                value="selected" 
+                                                checked={recipientType === 'selected'} 
+                                                disabled={selectedUserIds.length === 0}
+                                                onChange={() => setRecipientType('selected')} 
+                                            />
+                                            Selected Users ({selectedUserIds.length})
+                                        </label>
+                                    </div>
+                                    {recipientType === 'selected' && selectedUserIds.length === 0 && (
+                                        <span style={{ color: '#ef4444', fontSize: '0.78rem' }}>* Select users by checking checkboxes in the table first</span>
+                                    )}
+                                </div>
+
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: '#475569' }}>Subject Line</label>
+                                    <input 
+                                        type="text" 
+                                        value={emailSubject} 
+                                        onChange={(e) => setEmailSubject(e.target.value)}
+                                        placeholder="Enter subject line..."
+                                        style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.95rem' }} 
+                                        required 
+                                    />
+                                </div>
+
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: '#475569' }}>Email Body (HTML/Text)</label>
+                                    <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.75rem', color: '#64748b', marginBottom: '8px' }}>
+                                        💡 <strong>Placeholders:</strong> Use <code>{"{{name}}"}</code>, <code>{"{{targetRole}}"}</code>, <code>{"{{atsScore}}"}</code>, and <code>{"{{priorityGaps}}"}</code> to insert dynamic profile details.
+                                    </div>
+                                    <textarea 
+                                        value={emailBody} 
+                                        onChange={(e) => setEmailBody(e.target.value)}
+                                        placeholder="Enter email body draft..."
+                                        rows={8}
+                                        style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontFamily: 'monospace', fontSize: '0.9rem' }} 
+                                        required 
+                                    />
+                                </div>
+
+                                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '10px' }}>
+                                    <button 
+                                        type="button" 
+                                        onClick={() => setIsEmailModalOpen(false)} 
+                                        style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '12px 24px', fontWeight: 700, cursor: 'pointer' }}
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button 
+                                        type="submit" 
+                                        disabled={emailSending}
+                                        style={{ background: '#bf4624', color: '#fff', border: 'none', borderRadius: '8px', padding: '12px 24px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', opacity: emailSending ? 0.7 : 1 }}
+                                    >
+                                        {emailSending ? 'Sending emails...' : '🚀 Send Email Draft'}
+                                    </button>
+                                </div>
+                            </form>
+                        )}
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
