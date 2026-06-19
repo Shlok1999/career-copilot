@@ -97,6 +97,7 @@ export const OverviewDashboardView = () => {
             {(() => {
               const m = selectedReport.marketAnalysis || {};
               const atsScore = m.atsScore || selectedReport.atsScore;
+              const showDetailedAnalysis = isPro || selectedReport?.isDetailedAnalysisFree;
               return (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
@@ -106,14 +107,14 @@ export const OverviewDashboardView = () => {
                         {atsScore}<span style={{ fontSize: '1.5rem', color: 'var(--text-secondary)' }}>/100</span>
                       </div>
                     </div>
-                    <div style={{ padding: '24px', background: '#f8fafc', borderRadius: '16px', filter: !isPro ? 'blur(5px)' : 'none', opacity: !isPro ? 0.6 : 1, userSelect: !isPro ? 'none' : 'auto' }}>
+                    <div style={{ padding: '24px', background: '#f8fafc', borderRadius: '16px', filter: !showDetailedAnalysis ? 'blur(5px)' : 'none', opacity: !showDetailedAnalysis ? 0.6 : 1, userSelect: !showDetailedAnalysis ? 'none' : 'auto' }}>
                       <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Executive Summary</div>
                       <p style={{ fontSize: '1rem', lineHeight: 1.5 }}>{formatText(m.executiveSummary || selectedReport.analysis?.summary)}</p>
                     </div>
                   </div>
 
                   <div style={{ position: 'relative' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', filter: !isPro ? 'blur(6px)' : 'none', opacity: !isPro ? 0.4 : 1, transition: 'all 0.3s ease', pointerEvents: !isPro ? 'none' : 'auto', userSelect: !isPro ? 'none' : 'auto' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', filter: !showDetailedAnalysis ? 'blur(6px)' : 'none', opacity: !showDetailedAnalysis ? 0.4 : 1, transition: 'all 0.3s ease', pointerEvents: !showDetailedAnalysis ? 'none' : 'auto', userSelect: !showDetailedAnalysis ? 'none' : 'auto' }}>
 
                       {m.strongestAreas?.length > 0 ? (
                         <div>
@@ -226,7 +227,7 @@ export const OverviewDashboardView = () => {
                         </div>
                       )}
                     </div>
-                    {!isPro && (
+                    {!showDetailedAnalysis && (
                       <div style={{ position: 'absolute', top: '10%', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
                         <div style={{ background: '#fff', padding: '32px', borderRadius: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', textAlign: 'center', maxWidth: '400px', border: '1px solid var(--card-border)' }}>
                           <div style={{ width: '48px', height: '48px', background: 'rgba(249,115,22,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#ea580c' }}>
